@@ -47,12 +47,12 @@
 
 **Criterios de aceptación:**
 
-- [ ] El repositorio Git local está inicializado y la rama de trabajo activa es `primer entregable` (creada desde la rama principal).
-- [ ] La estructura de `app/` respeta D-09: existen `app/src/` y `app/esquema_db/`; tests y `main` se crean solo cuando se usan.
-- [ ] Existe la carpeta `docs/` con la documentación del proyecto (incluido este archivo).
-- [ ] `.gitignore` excluye al menos `.venv/`, `.env`, `__pycache__/` y archivos temporales; ningún secreto queda versionado.
-- [ ] `README.md` inicial indica nombre del proyecto, descripción breve y referencia a `BRIEF.md`.
-- [ ] Hay al menos un commit local con la estructura inicial. El push a GitHub se hará al cierre del sprint.
+- [ok ] El repositorio Git local está inicializado y la rama de trabajo activa es `primer entregable` (creada desde la rama principal).
+- [ok ] La estructura de `app/` respeta D-09: existen `app/src/` y `app/esquema_db/`; tests y `main` se crean solo cuando se usan.
+- [ok ] Existe la carpeta `documentacion/` con la documentación del proyecto (incluido este archivo).
+- [ok ] `.gitignore` excluye al menos `.venv/`, `.env`, `__pycache__/` y archivos temporales; ningún secreto queda versionado.
+- [ok ] `README.md` inicial indica nombre del proyecto, descripción breve y referencia a `BRIEF.md`.
+- [ok ] Hay al menos un commit local con la estructura inicial. El push a GitHub se hará al cierre del sprint.
 
 ### HU0.2 — Delimitar el esquema mínimo y la nomenclatura del sprint
 

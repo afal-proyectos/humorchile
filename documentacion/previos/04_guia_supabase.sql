@@ -169,7 +169,7 @@ CREATE TABLE presentacion_galardon(
 	cantidad_galardon int NOT NULL DEFAULT 1,
 
 	CONSTRAINT pk_presentacion_galardon PRIMARY KEY(id_presentacion,id_galardon),
-	CONSTRAINT chk_cantidad_galardon CHECK(cantidad_galardon >= 0)
+	CONSTRAINT chk_cantidad_galardon CHECK(cantidad_galardon > 0)
 );
 
 CREATE TYPE colaboracion_enum AS ENUM ('Bandejero', 'Humorista Invitado', 'Artista Invitado');

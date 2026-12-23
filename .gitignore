@@ -1,0 +1,31 @@
+# --- Entorno y secretos ---
+.env
+.env.*
+!.env.example
+
+# --- Entornos virtuales ---
+.venv/
+venv/
+env/
+
+# --- Caché y archivos compilados de Python ---
+**/__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# --- Herramientas de calidad y pruebas ---
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- Editores y Sistema Operativo ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- Logs y temporales ---
+*.log

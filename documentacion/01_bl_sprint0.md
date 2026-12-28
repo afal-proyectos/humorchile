@@ -74,11 +74,11 @@
 
 **Criterios de aceptación:**
 
-- [ ] Existe un proyecto Supabase Free creado para el proyecto; nombre, región y plan quedan anotados en `documentacion/`.
-- [ ] Las credenciales/cadena de conexión están en un `.env` local o gestor de secretos, fuera de Git.
-- [ ] Existe `.env.example` (o documento equivalente) con marcadores de posición, sin valores reales.
-- [ ] Está documentado y probado el mecanismo para ejecutar los archivos SQL en orden (por ejemplo, conexión `psql` o SQL Editor de Supabase).
-- [ ] Una consulta simple de prueba (`SELECT 1;`) se ejecuta correctamente contra la base.
+- [ok ] Existe un proyecto Supabase Free creado para el proyecto; nombre, región y plan quedan anotados en `documentacion/`.
+- [ok ] Las credenciales/cadena de conexión están en un `.env` local o gestor de secretos, fuera de Git.
+- [ok ] Existe `.env.example` (o documento equivalente) con marcadores de posición, sin valores reales.
+- [ok ] Está documentado y probado el mecanismo para ejecutar los archivos SQL en orden (por ejemplo, conexión `psql` o SQL Editor de Supabase).
+- [ok ] Una consulta simple de prueba (`SELECT 1;`) se ejecuta correctamente contra la base.
 
 ### HU0.4 — Escribir y versionar las migraciones del esquema mínimo
 
@@ -86,29 +86,29 @@
 
 **Criterios de aceptación:**
 
-- [ ] Los archivos de migración están numerados y ordenados según la convención definida en HU0.2, dentro de `app/esquema_db/`.
-- [ ] El DDL incluye tablas, tipos/enums, PK, FK, UNIQUE, NOT NULL y CHECK necesarios para las tablas incluidas en HU0.2.
-- [ ] `edicion_festival.id_edicion_festival` es `varchar(7)` manual y `presentacion.id_edicion_festival` usa el mismo tipo para la FK.
-- [ ] Los errores detectados en HU0.2 quedan corregidos (por ejemplo: `cantidad_galardon > 0`, columnas mal escritas, comas/puntos y coma faltantes, referencias a tablas inexistentes).
-- [ ] Las migraciones se ejecutan de principio a fin sin errores sobre un proyecto Supabase desde cero o un esquema limpio.
-- [ ] No se crean tablas de usuarios, calificaciones, sugerencias, frases ni multimedia compleja en este sprint.
+- [ok ] Los archivos de migración están numerados y ordenados según la convención definida en HU0.2, dentro de `app/esquema_db/`.
+- [ok ] El DDL incluye tablas, tipos/enums, PK, FK, UNIQUE, NOT NULL y CHECK necesarios para las tablas incluidas en HU0.2.
+- [ok ] `edicion_festival.id_edicion_festival` es `varchar(7)` manual y `presentacion.id_edicion_festival` usa el mismo tipo para la FK.
+- [ok ] Los errores detectados en HU0.2 quedan corregidos (por ejemplo: `cantidad_galardon > 0`, columnas mal escritas, comas/puntos y coma faltantes, referencias a tablas inexistentes).
+- [ok ] Las migraciones se ejecutan de principio a fin sin errores sobre un proyecto Supabase desde cero o un esquema limpio.
+- [ok ] No se crean tablas de usuarios, calificaciones, sugerencias, frases ni multimedia compleja en este sprint.
 
-### HU0.5 — Cargar los catálogos base y la edición elegida
+### HU0.5 — Cargar los catálogos base y las ediciones elegidas
 
-**Como** curador de datos, **quiero** insertar en un seed versionado el festival, la edición elegida y sus catálogos base (países y premios), **para** disponer de la estructura mínima de la edición antes de cargar las presentaciones.
+**Como** curador de datos, **quiero** insertar en un seed versionado el festival, las ediciones elegidas y sus catálogos base (países y premios), **para** disponer de la estructura mínima de las ediciones antes de cargar las presentaciones.
 
 **Criterios de aceptación:**
 
-- [ ] El seed está versionado en `app/esquema_db/` y se ejecuta después de las migraciones.
-- [ ] Está registrado el Festival Internacional de la Canción de Viña del Mar con sus datos reales.
-- [ ] Está registrada la edición elegida con código `FVM<AAAA>` (varchar(7) manual), número de edición y fechas reales de inicio y término.
-- [ ] Están cargados los países necesarios para las nacionalidades y los galardones reales de la edición con sus fechas y tipo.
-- [ ] El seed se ejecuta sin errores de FK ni de restricciones sobre una base recién migrada.
-- [ ] La fuente de cada dato base relevante queda registrada en `documentacion/` o en comentarios del seed.
+- [ok ] El seed está versionado en `app/esquema_db/` y se ejecuta después de las migraciones.
+- [ok ] Está registrado el Festival Internacional de la Canción de Viña del Mar con sus datos reales.
+- [ok ] Están registradas las ediciones elegidas (`FVM2026` y `FVM2025`) con código `FVM<AAAA>` (varchar(7) manual), número de edición y fechas reales de inicio y término.
+- [ok ] Están cargados los países necesarios para las nacionalidades y los galardones reales de la edición con sus fechas y tipo.
+- [ok ] El seed se ejecuta sin errores de FK ni de restricciones sobre una base recién migrada.
+- [ok ] La fuente de cada dato base relevante queda registrada en `documentacion/` o en comentarios del seed.
 
 ### HU0.6 — Cargar personas, elencos, integrantes y animadores
 
-**Como** curador de datos, **quiero** cargar las personas, elencos humorísticos, integrantes y elencos de animadores de la edición elegida, **para** que las presentaciones puedan referenciar correctamente a quién está sobre el escenario.
+**Como** curador de datos, **quiero** cargar las personas, elencos humorísticos, integrantes y elencos de animadores de las ediciones elegidas, **para** que las presentaciones puedan referenciar correctamente a quién está sobre el escenario.
 
 **Criterios de aceptación:**
 
@@ -121,11 +121,11 @@
 
 ### HU0.7 — Cargar presentaciones, premios, colaboraciones y enlaces a YouTube
 
-**Como** curador de datos, **quiero** cargar las presentaciones de humor de la edición elegida con sus premios, colaboradores y enlaces a YouTube, **para** que la base contenga el núcleo real que consultará el catálogo.
+**Como** curador de datos, **quiero** cargar las presentaciones de humor de las ediciones elegidas con sus premios, colaboradores y enlaces a YouTube, **para** que la base contenga el núcleo real que consultará el catálogo.
 
 **Criterios de aceptación:**
 
-- [ ] Están cargadas todas las presentaciones de humor identificadas de la edición elegida; la cantidad coincide con el inventario/fuente registrada.
+- [ ] Están cargadas todas las presentaciones de humor identificadas de las ediciones elegidas; la cantidad coincide con el inventario/fuente registrada.
 - [ ] Cada presentación tiene fecha, edición, elenco de humor y elenco animador asociados, además de los campos disponibles (duración, completada, observación, estado de videoregistro).
 - [ ] Los premios obtenidos se registran en `presentacion_galardon` con la cantidad correcta; las presentaciones sin premio no inventan registros.
 - [ ] Los colaboradores (bandejero, humorista invitado, artista invitado, etc.) se registran en `colaboracion` cuando corresponde.
@@ -191,15 +191,20 @@
 
 | Fecha | Código | Decisión | Motivo / impacto | Historia relacionada |
 |---|---|---|---|---|
-| 23-12-2026 | DS-01 | **Edición inicial `FVM2026`** (Viña del Mar 2026), PK `varchar(7)` manual. | Es la última edición realizada y se dispone de sus datos; el código manual permite cargar ediciones en cualquier orden. | HU0.2, HU0.5 |
+| 23-12-2026 | DS-01 | **Edición inicial `FVM2026`** (Viña del Mar 2026), PK `varchar(7)` manual; ampliada a `FVM2025` por DS-14. | Es la última edición realizada y se dispone de sus datos; el código manual permite cargar ediciones en cualquier orden. | HU0.2, HU0.5 |
 | 23-12-2026 | DS-02 | **Esquema mínimo de 13 tablas** agrupadas en Festival, Personas, Elencos, Animadores, Presentación y Premios. | Solo lo necesario para cargar una edición y responder las consultas del Hito 0. | HU0.2, HU0.4, HU0.6, HU0.7 |
 | 23-12-2026 | DS-03 | **Tablas excluidas del Sprint 0**: `usuario`, `calificacion_presentacion`, `calificacion_elenco`, `sugerencia`, `separacion`, `frase_amada`, `calificacion_frase_amada`, `recurso_multimedia`, `recurso_multimedia_sistema`. | Corresponden a hitos futuros o no son necesarias para consultar una edición; `separacion` queda expresamente fuera por ahora. | HU0.2, HU0.4 |
 | 23-12-2026 | DS-04 | **Enlace de video en `presentacion`**: columna `url_youtube text` nullable, un enlace principal por presentación. | Es la solución más simple; si más adelante hacen falta varios videos por presentación, se migrará a una tabla propia. | HU0.2, HU0.4, HU0.7 |
-| 23-12-2026 | DS-05 | **Indicador de interrupción**: se conserva solo `presentacion.completada boolean DEFAULT TRUE`; `false` significa que la rutina fue interrumpida por el clamor popular. Se descarta `interrumpida`. | Evita dos campos con la misma semántica; se alinea diagrama y esquema. | HU0.2, HU0.4, HU0.7 |
+| 23-12-2026 | DS-05 | **Indicador de interrupción**: se conserva solo `presentacion.completada boolean DEFAULT TRUE`; `false` significa que la rutina no se completó o fue interrumpida por cualquier eventualidad (clamor popular, producción, etc.), con el detalle en `observacion`. Se descarta `interrumpida`. | Evita dos campos con la misma semántica; cubre también casos excepcionales sin agregar otro booleano. | HU0.2, HU0.4, HU0.7 |
 | 23-12-2026 | DS-06 | **Nulabilidad flexible durante los Hitos 0–2**: solo quedan `NOT NULL` las PK (incluidas columnas de PK compuestas) y las FK de relación estructural; el resto de atributos descriptivos queda nullable. Los `NOT NULL` rigurosos se agregarán después del Hito 2, cuando los datos estén validados. | Primero validar lógica y capacidades sin que el esquema bloquee datos de prueba o incompletos; luego usar los constraints como ayuda de calidad. | HU0.2, HU0.4 |
 | 23-12-2026 | DS-07 | **Nomenclatura de archivos SQL** dentro de `app/esquema_db/`: ver sección 3.4. | Orden único de ejecución y separación entre esquema, datos y consultas. | HU0.2, HU0.4, HU0.5–HU0.8 |
 | 23-12-2026 | DS-08 | La guía `documentacion/previos/04_guia_supabase.sql` y el diagrama `documentacion/previos/02_ModeloEDPrimerEntregable.png` son **referencias**; el SQL ejecutable del Sprint 0 vivirá solo en `app/esquema_db/` y contendrá únicamente el subconjunto incluido. | `documentacion/previos/` es archivo histórico/referencia; no se ejecuta directamente como migración. | HU0.2, HU0.4 |
 | 23-12-2026 | DS-09 | **Ajustes al DDL de la guía** para el esquema ejecutable (detalle en sección 3.3). | Corregir FKs faltantes, constraints y nulabilidad antes de crear la migración. | HU0.2, HU0.4 |
+| 23-12-2026 | DS-10 | **Ejecución de SQL en el Sprint 0 mediante SQL Editor de Supabase**; `.env` local con `DATABASE_URL` y `.env.example` con marcadores. | No requiere instalar cliente PostgreSQL ni dependencias ahora; el proceso queda documentado en `documentacion/02_configuracion_supabase.md`. Automatizar con `psycopg`/CLI se evaluará si hace falta más adelante. | HU0.3 |
+| 28-12-2026 | DS-11 | **Catálogo de género**: se reemplaza `'Ninguno de los anteriores'` por `'Divergencias'` en `genero_enum` mediante la migración `002_ajuste_enum_genero.sql`. En el Excel se normalizan espacios, `'Maculino'` → `'Masculino'`, `'Divergencia'` → `'Divergencias'` y `'publico'` → `'Publico'`. | Decisión del autor para representar el dato de Asskha Sumathra. PostgreSQL no permite eliminar valores de un ENUM directamente, así que se recrea el tipo antes de cargar personas (la tabla está vacía). | HU0.6 |
+| 28-12-2026 | DS-12 | **Reordenamiento de numeración**: `002_ajuste_enum_genero.sql` es migración; los seeds pasan a `003_seed_catalogos_base.sql`, `004_seed_personas_elencos.sql` y `005_seed_presentaciones.sql`. Los cambios posteriores al esquema continúan desde `006_...`. | El ajuste de `genero_enum` debe ejecutarse antes del seed de personas; así todos los archivos se ejecutan en orden ascendente sin excepciones y la reconstrucción desde cero sigue siendo reproducible. | HU0.5, HU0.6, HU0.7, HU0.10 |
+| 28-12-2026 | DS-13 | **Criterios de curaduría de datos**: `elenco_animador.comentario = 'Araneda y Doggenweiler'`; la duración de cada presentación es la del registro oficial de YouTube; las URLs de la hoja `Fuente` son fuentes globales; `tipo_elenco_humor = 'Individual'`, `videoregistro = 'Completo'` y `participacion_animador = false` para las presentaciones cargadas; los premios se registran según el Excel: 2026 todas con 1 Plata y 1 Oro; 2025 según corresponda (George Harris sin premios, Pam Pam solo Plata, el resto 1 Plata y 1 Oro). | Decisiones y confirmaciones del autor a partir de la revisión del Excel; se aplican al generar los seeds 004 y 005. | HU0.6, HU0.7 |
+| 28-12-2026 | DS-14 | **Carga inicial de dos ediciones**: `FVM2026` y `FVM2025`, con 12 presentaciones en total (6 por edición). | El autor decidió incorporar ambas ediciones para probar los JOINs con más volumen de datos y evitar un conjunto demasiado pequeño. | HU0.5, HU0.6, HU0.7, HU0.8 |
 
 ### 3.2 Clasificación de tablas
 
@@ -208,7 +213,7 @@
 | Grupo | Tabla | Rol |
 |---|---|---|
 | Festival | `festival` | Catálogo de festivales (se cargará Viña del Mar). |
-| Festival | `edicion_festival` | Edición concreta (`FVM2026`), con PK `varchar(7)` manual. |
+| Festival | `edicion_festival` | Ediciones concretas (`FVM2026`, `FVM2025`), con PK `varchar(7)` manual. |
 | Personas | `persona` | Humoristas, animadores y colaboradores. |
 | Personas | `pais` | Catálogo de países. |
 | Personas | `nacionalidad` | País(es) de una persona (N:M con `persona`). |
@@ -240,6 +245,7 @@
 
 - Solo se crean las **13 tablas** y los **4 enums** listados en 3.2; las tablas excluidas no se incluyen, ni siquiera vacías.
 - Los tipos `ENUM` se crean antes de las tablas que los usan.
+- Ajuste posterior (migración `002_ajuste_enum_genero.sql`): `genero_enum` queda con `'Masculino'`, `'Femenino'` y `'Divergencias'`; se elimina `'Ninguno de los anteriores'` (ver DS-11).
 - `presentacion`:
   - se agrega `url_youtube text` (nullable);
   - se conserva únicamente `completada boolean DEFAULT TRUE` (sin `interrumpida`);
@@ -261,16 +267,17 @@
 ```text
 app/esquema_db/
 ├── 001_esquema_minimo.sql          # DDL: tipos, tablas y constraints (incluidas solo las 13 tablas)
-├── 002_seed_catalogos_base.sql     # festival, edición FVM2026, países, galardones
-├── 003_seed_personas_elencos.sql   # personas, nacionalidades, elencos, integrantes, animadores
-├── 004_seed_presentaciones.sql     # presentaciones, premios obtenidos, colaboraciones, url_youtube
+├── 002_ajuste_enum_genero.sql      # DDL: reemplaza 'Ninguno...' por 'Divergencias' en genero_enum
+├── 003_seed_catalogos_base.sql     # festival, ediciones FVM2026 y FVM2025, países, galardones
+├── 004_seed_personas_elencos.sql   # personas, nacionalidades, elencos, integrantes, animadores
+├── 005_seed_presentaciones.sql     # presentaciones, premios obtenidos, colaboraciones, url_youtube
 └── consultas_verificacion.sql      # consultas JOIN de verificación (no es migración; solo lectura)
 ```
 
 Reglas:
 
-- Los archivos numerados se ejecutan **en orden ascendente**; los seeds se ejecutan después de `001`.
-- Los cambios posteriores al esquema se agregan como archivos nuevos (`005_...`, `006_...`); los ya aplicados no se editan.
+- Los archivos numerados se ejecutan **en orden ascendente** (migraciones y seeds según su número).
+- Los cambios posteriores al esquema se agregan como archivos nuevos (`006_...` en adelante); los ya aplicados no se editan.
 - `consultas_verificacion.sql` no lleva numeración de migración y no modifica la base.
 - Tablas y columnas en `snake_case` en español; PK `id_<tabla>` (excepción: `id_edicion_festival` es el código manual `FVM2026`); enums con sufijo `_enum`.
 - `documentacion/previos/` queda como referencia histórica y no se ejecuta como parte del proceso.

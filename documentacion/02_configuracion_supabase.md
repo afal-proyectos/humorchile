@@ -52,7 +52,7 @@ Para el Sprint 0 se usará el **SQL Editor de Supabase** (sin instalar cliente P
 3. No ejecutar archivos de `documentacion/previos/`: son solo referencia histórica (DS-08).
 4. Cuando existan, los cambios posteriores al esquema se aplicarán como archivos nuevos numerados (`005_...`, etc.).
 
-Archivos previstos por la convención del Sprint 0 (`001_esquema_minimo.sql` ya ejecutado en HU0.4; el ajuste de enum y los seeds se crearán en HU0.5–HU0.7):
+Archivos del Sprint 0 (migraciones y seeds creados en HU0.4–HU0.7; `consultas_verificacion.sql` se creará en HU0.8):
 
 - `app/esquema_db/001_esquema_minimo.sql`
 - `app/esquema_db/002_ajuste_enum_genero.sql`
@@ -68,6 +68,9 @@ Archivos previstos por la convención del Sprint 0 (`001_esquema_minimo.sql` ya 
 | Fecha | Archivo | Resultado |
 |---|---|---|
 | 23-12-2026 | `app/esquema_db/001_esquema_minimo.sql` | OK: creados 4 enums y 13 tablas sin errores. |
+| 28-12-2026 | `app/esquema_db/002_ajuste_enum_genero.sql` | OK: `genero_enum` actualizado a `Masculino`, `Femenino` y `Divergencias`. |
+| 28-12-2026 | `app/esquema_db/003_seed_catalogos_base.sql` | OK: cargados festival, ediciones `FVM2026` y `FVM2025`, 3 países y 2 galardones sin errores. |
+| 28-12-2026 | `app/esquema_db/004_seed_personas_elencos.sql` | OK: cargadas 14 personas, 15 nacionalidades, 12 elencos de humor con sus integrantes, 1 elenco de animadores y sus 2 integrantes, sin errores. |
 
 ## 5. Prueba de conexión mínima
 

@@ -112,12 +112,12 @@
 
 **Criterios de aceptación:**
 
-- [ ] Están cargadas las personas reales que participan en las presentaciones de humor de la edición, con los datos disponibles en las fuentes.
-- [ ] Cada elenco de humor está clasificado por tipo (individual, pareja, trío, cuarteto o gran elenco) y tiene sus integrantes vinculados con fecha de inicio; la fecha de fin se usa solo si corresponde.
-- [ ] El o los animadores de la edición están modelados como `elenco_animador` con sus integrantes como personas.
-- [ ] Las nacionalidades disponibles están vinculadas a las personas mediante `nacionalidad`.
-- [ ] Los datos desconocidos se manejan según la regla acordada en HU0.2 y quedan documentados, sin inventar información.
-- [ ] El seed se ejecuta sin errores sobre una base migrada y no genera duplicados indebidos de personas o elencos.
+- [ok ] Están cargadas las personas reales que participan en las presentaciones de humor de la edición, con los datos disponibles en las fuentes.
+- [ok ] Cada elenco de humor está clasificado por tipo (individual, pareja, trío, cuarteto o gran elenco) y tiene sus integrantes vinculados con fecha de inicio; la fecha de fin se usa solo si corresponde.
+- [ok ] El o los animadores de la edición están modelados como `elenco_animador` con sus integrantes como personas.
+- [ok ] Las nacionalidades disponibles están vinculadas a las personas mediante `nacionalidad`.
+- [ok ] Los datos desconocidos se manejan según la regla acordada en HU0.2 y quedan documentados, sin inventar información.
+- [ok ] El seed se ejecuta sin errores sobre una base migrada y no genera duplicados indebidos de personas o elencos.
 
 ### HU0.7 — Cargar presentaciones, premios, colaboraciones y enlaces a YouTube
 
@@ -205,6 +205,9 @@
 | 28-12-2026 | DS-12 | **Reordenamiento de numeración**: `002_ajuste_enum_genero.sql` es migración; los seeds pasan a `003_seed_catalogos_base.sql`, `004_seed_personas_elencos.sql` y `005_seed_presentaciones.sql`. Los cambios posteriores al esquema continúan desde `006_...`. | El ajuste de `genero_enum` debe ejecutarse antes del seed de personas; así todos los archivos se ejecutan en orden ascendente sin excepciones y la reconstrucción desde cero sigue siendo reproducible. | HU0.5, HU0.6, HU0.7, HU0.10 |
 | 28-12-2026 | DS-13 | **Criterios de curaduría de datos**: `elenco_animador.comentario = 'Araneda y Doggenweiler'`; la duración de cada presentación es la del registro oficial de YouTube; las URLs de la hoja `Fuente` son fuentes globales; `tipo_elenco_humor = 'Individual'`, `videoregistro = 'Completo'` y `participacion_animador = false` para las presentaciones cargadas; los premios se registran según el Excel: 2026 todas con 1 Plata y 1 Oro; 2025 según corresponda (George Harris sin premios, Pam Pam solo Plata, el resto 1 Plata y 1 Oro). | Decisiones y confirmaciones del autor a partir de la revisión del Excel; se aplican al generar los seeds 004 y 005. | HU0.6, HU0.7 |
 | 28-12-2026 | DS-14 | **Carga inicial de dos ediciones**: `FVM2026` y `FVM2025`, con 12 presentaciones en total (6 por edición). | El autor decidió incorporar ambas ediciones para probar los JOINs con más volumen de datos y evitar un conjunto demasiado pequeño. | HU0.5, HU0.6, HU0.7, HU0.8 |
+| 28-12-2026 | DS-15 | **Carga de personas y elencos (HU0.6)**: 12 elencos individuales con un integrante cada uno; `fecha_inicio` = fecha de la presentación del elenco y `fecha_fin` = `NULL`; un solo `elenco_animador` (`comentario = 'Araneda y Doggenweiler'`) compartido por ambas ediciones; `nacionalidad_orden` 1 = principal y 2 = segunda; `Pam Pam.fecha_nacimiento_p = NULL` porque el Excel solo indica que posiblemente nació en 1985; `George Harris.nombre_artistico = NULL` porque la celda está vacía en el Excel; no se inventan colaboraciones. | Mantener los datos respaldados por la fuente y evitar inventar fechas o atributos; las ausencias quedan documentadas en `004_seed_personas_elencos.sql` y en esta decisión. | HU0.6 |
+| 28-12-2026 | DS-16 | **Registro de datos por confirmar**: crear y mantener `documentacion/datos/datos_por_confirmar.xlsx` (hoja `Por_confirmar`) para anotar los datos faltantes o provisionales que se buscarán en otras fuentes. Incluye `festival.dia_inicio`, nacimiento de Pam Pam, nombre artístico y apellido de George Harris, fuente faltante de Rodrigo Villegas, las 12 fechas provisionales de `integrante_elenco_humor.fecha_inicio`, la observación faltante de George Harris y posibles colaboraciones. | Separar los datos confirmados de los pendientes de investigación sin frenar el avance del Sprint 0. | HU0.6, HU0.7, HU0.9 |
+| 28-12-2026 | DS-17 | **Carga de presentaciones y premios (HU0.7)**: 12 presentaciones (6 por edición), duración como `interval` del registro de YouTube, `completada` y `observacion` según Excel, `participacion_animador = FALSE`, `videoregistro = 'Completo'` y un enlace de YouTube por presentación. Premios: 21 filas en `presentacion_galardon` (2026: todas con 1 Plata y 1 Oro; 2025: George Harris sin premios, Pam Pam solo Plata, el resto con 1 Plata y 1 Oro). No se insertan colaboraciones porque la fuente no las registra. | Traspasar fielmente los datos disponibles y dejar lo faltante en `datos_por_confirmar.xlsx`; el seed 005 queda listo para ejecutar. | HU0.7, HU0.8 |
 
 ### 3.2 Clasificación de tablas
 

@@ -125,12 +125,12 @@
 
 **Criterios de aceptación:**
 
-- [ ] Están cargadas todas las presentaciones de humor identificadas de las ediciones elegidas; la cantidad coincide con el inventario/fuente registrada.
-- [ ] Cada presentación tiene fecha, edición, elenco de humor y elenco animador asociados, además de los campos disponibles (duración, completada, observación, estado de videoregistro).
-- [ ] Los premios obtenidos se registran en `presentacion_galardon` con la cantidad correcta; las presentaciones sin premio no inventan registros.
-- [ ] Los colaboradores (bandejero, humorista invitado, artista invitado, etc.) se registran en `colaboracion` cuando corresponde.
-- [ ] Los enlaces a YouTube existen cuando fueron encontrados (preferentemente del canal oficial) y usan la representación decidida en HU0.2; si no hay enlace, queda registrado como faltante sin inventar URL.
-- [ ] El seed se ejecuta sin errores sobre la base con catálogos y elencos cargados, y las fuentes de datos quedan documentadas.
+- [ok ] Están cargadas todas las presentaciones de humor identificadas de las ediciones elegidas; la cantidad coincide con el inventario/fuente registrada.
+- [ok ] Cada presentación tiene fecha, edición, elenco de humor y elenco animador asociados, además de los campos disponibles (duración, completada, observación, estado de videoregistro).
+- [ok ] Los premios obtenidos se registran en `presentacion_galardon` con la cantidad correcta; las presentaciones sin premio no inventan registros.
+- [ok ] Los colaboradores (bandejero, humorista invitado, artista invitado, etc.) se registran en `colaboracion` cuando corresponde.
+- [ok ] Los enlaces a YouTube existen cuando fueron encontrados (preferentemente del canal oficial) y usan la representación decidida en HU0.2; si no hay enlace, queda registrado como faltante sin inventar URL.
+- [ok ] El seed se ejecuta sin errores sobre la base con catálogos y elencos cargados, y las fuentes de datos quedan documentadas.
 
 ### HU0.8 — Escribir y ejecutar consultas de verificación con JOINs
 
@@ -138,11 +138,11 @@
 
 **Criterios de aceptación:**
 
-- [ ] Existe un archivo de consultas de verificación versionado en el repositorio (por ejemplo, en `app/esquema_db/` o `documentacion/`) con su propósito documentado.
-- [ ] Hay consultas que recuperan, para una presentación: edición/festival y fecha, elenco de humor e integrantes, animador(es) e integrantes, premios y enlaces a YouTube.
-- [ ] Las consultas usan JOINs adecuados (incluyendo `LEFT JOIN` cuando un dato opcional puede no existir, como premio o enlace).
-- [ ] Cada consulta se ejecuta correctamente sobre la base cargada y devuelve los resultados reales esperados.
-- [ ] Los resultados de verificación quedan registrados (documento, salida o captura) para referencia del cierre del sprint.
+- [ok ] Existe un archivo de consultas de verificación versionado en el repositorio (por ejemplo, en `app/esquema_db/` o `documentacion/`) con su propósito documentado.
+- [ok ] Hay consultas que recuperan, para una presentación: edición/festival y fecha, elenco de humor e integrantes, animador(es) e integrantes, premios y enlaces a YouTube.
+- [ok ] Las consultas usan JOINs adecuados (incluyendo `LEFT JOIN` cuando un dato opcional puede no existir, como premio o enlace).
+- [ok ] Cada consulta se ejecuta correctamente sobre la base cargada y devuelve los resultados reales esperados.
+- [ok ] Los resultados de verificación quedan registrados (documento, salida o captura) para referencia del cierre del sprint.
 
 ### HU0.9 — Documentar el modelo, las decisiones y las fuentes
 
@@ -150,11 +150,11 @@
 
 **Criterios de aceptación:**
 
-- [ ] El diagrama y/o diccionario de datos reflejan el esquema realmente ejecutado y distinguen las tablas incluidas en el Sprint 0 de las diferidas.
-- [ ] Las decisiones de modelado y nomenclatura del sprint quedan integradas en la sección de decisiones de `BRIEF.md` (D-xx) además de la sección **Decisiones de Sprint** de este documento.
-- [ ] Las fuentes de datos de la edición cargada y los criterios de curaduría aplicados quedan registrados en `documentacion/`.
-- [ ] La documentación es coherente con los archivos SQL reales y con la estructura de `app/esquema_db/`.
-- [ ] `BRIEF.md` queda actualizado en lo que corresponda (versión/estado, estructura, decisiones).
+- [ok ] El diagrama y/o diccionario de datos reflejan el esquema realmente ejecutado y distinguen las tablas incluidas en el Sprint 0 de las diferidas.
+- [ok ] Las decisiones de modelado y nomenclatura del sprint quedan integradas en la sección de decisiones de `BRIEF.md` (D-xx) además de la sección **Decisiones de Sprint** de este documento.
+- [ok ] Las fuentes de datos de la edición cargada y los criterios de curaduría aplicados quedan registrados en `documentacion/`.
+- [ok ] La documentación es coherente con los archivos SQL reales y con la estructura de `app/esquema_db/`.
+- [ok ] `BRIEF.md` queda actualizado en lo que corresponda (versión/estado, estructura, decisiones).
 
 ### HU0.10 — Documentar la reconstrucción desde cero y validarla
 

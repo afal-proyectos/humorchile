@@ -71,6 +71,7 @@ Archivos del Sprint 0 (migraciones y seeds creados en HU0.4–HU0.7; `consultas_
 | 28-12-2026 | `app/esquema_db/002_ajuste_enum_genero.sql` | OK: `genero_enum` actualizado a `Masculino`, `Femenino` y `Divergencias`. |
 | 28-12-2026 | `app/esquema_db/003_seed_catalogos_base.sql` | OK: cargados festival, ediciones `FVM2026` y `FVM2025`, 3 países y 2 galardones sin errores. |
 | 28-12-2026 | `app/esquema_db/004_seed_personas_elencos.sql` | OK: cargadas 14 personas, 15 nacionalidades, 12 elencos de humor con sus integrantes, 1 elenco de animadores y sus 2 integrantes, sin errores. |
+| 29-12-2026 | `app/esquema_db/005_seed_presentaciones.sql` | OK: cargadas 12 presentaciones, 21 premios y 12 enlaces de YouTube, sin errores. |
 
 ## 5. Prueba de conexión mínima
 

@@ -1,8 +1,10 @@
 # Brief del proyecto — Humor Chile
 
-> **Estado:** versión 1.2 (23-12-2026)
-> **Fuente:** conversación de kickoff, diagrama conceptual v2.0 y boceto SQL del repositorio. El documento borrador `.docx` fue descartado y no forma parte del proyecto; el esquema SQL y el diagrama son la guía del modelo.
+> **Estado:** versión 1.3 (29-12-2026). Actualizada con las decisiones del Sprint 0 y el esquema realmente ejecutado en Supabase.
+> **Fuente:** conversación de kickoff, diagrama conceptual v2.0 y el esquema SQL ejecutado en `app/esquema_db/`. El documento borrador `.docx` fue descartado y no forma parte del proyecto; el SQL versionado y el diagrama del Sprint 0 son la guía del modelo.
 > **Uso:** documento de referencia para el desarrollo y para cualquier IA o colaborador que trabaje en el proyecto. Se actualiza a medida que se toman decisiones.
+
+> **Documentación de apoyo del Sprint 0:** `documentacion/04_modelo_datos_sprint0.md` (esquema, diagrama y diccionario), `documentacion/05_fuentes_y_curaduria.md` (fuentes y criterios), `documentacion/02_configuracion_supabase.md` (conexión y ejecución SQL) y `documentacion/03_verificacion_sprint0.md` (consultas y resultados).
 
 ---
 
@@ -71,7 +73,7 @@ El proyecto se construye en **entregas funcionales incrementales**, en este orde
 | Herramienta | Uso | Notas |
 |---|---|---|
 | **PostgreSQL (Supabase, plan gratuito)** | Base de datos y migraciones SQL | Proyecto free: ~500 MB; se pausa tras inactividad prolongada; sin backups automáticos → `pg_dump` periódico a Google Drive del proyecto (D-24). |
-| **SQL versionado en `app/esquema_db/`** | Migraciones y datos semilla | Archivos numerados; la base debe poder reconstruirse desde cero. |
+| **SQL versionado en `app/esquema_db/`** | Migraciones, datos semilla y consultas de verificación | Archivos numerados y ejecutados en orden ascendente (D-26); la base debe poder reconstruirse desde cero. Las consultas de verificación no son migración. |
 | **Python + FastAPI** | Backend y API | El autor ya conoce Python. |
 | **Jinja2 + HTML + CSS** | Sitio web renderizado en servidor | JS mínimo; la mayor parte visual es HTML/CSS. **HTMX** admitido como mejora progresiva opcional (CDN, sin build step) cuando exista un caso de uso concreto (D-22). |
 | **Git + GitHub** | Control de versiones, issues y documentación | Commits pequeños; backlog en issues/Projects. |
@@ -203,6 +205,12 @@ El proyecto se construye en **entregas funcionales incrementales**, en este orde
 | D-22 | **Frontend de la v1** | FastAPI sirviendo HTML con Jinja2 y CSS, con JS mínimo. **HTMX** se admite como mejora progresiva opcional (carga por CDN, sin build step) cuando un caso de uso concreto lo justifique (p. ej., búsqueda/filtros en Hito 2 o calificaciones en Hito 3); no se agrega por defecto en el Hito 0/1. |
 | D-23 | **Hosting y aviso de arranque en frío** | Render Free o alternativa gratuita similar, reevaluando condiciones vigentes al desplegar. Se muestra un aviso visible (banner pequeño o loader amigable) durante la carga inicial: «Nota: Esta demo está en un servidor gratuito. Puede tardar unos 40 segundos en despertar si no ha recibido visitas recientes. ¡Gracias por la paciencia!». |
 | D-24 | **Backups** | `pg_dump` periódico, versionado/guardado fuera de Supabase Free, en un Google Drive de la cuenta de correo que se creará para las cuentas del proyecto. |
+| D-25 | **Esquema mínimo ejecutado en el Hito 0** | Se crearon y cargaron **13 tablas** y **4 enums** en Supabase: `festival`, `edicion_festival`, `pais`, `persona`, `nacionalidad`, `elenco_humor`, `integrante_elenco_humor`, `elenco_animador`, `integrante_elenco_animador`, `galardon`, `presentacion`, `presentacion_galardon` y `colaboracion`. Quedan diferidas las tablas de usuarios, calificaciones, sugerencias, `separacion`, frases y multimedia. Se aplica **nulabilidad flexible** hasta después del Hito 2 (solo PK y FK estructurales `NOT NULL`), y se corrigieron FKs de `presentacion_galardon`, el `CHECK (cantidad_galardon > 0)` y la eliminación de `uq_nacionalidad`. El detalle está en `documentacion/04_modelo_datos_sprint0.md` (DS-01 a DS-09). |
+| D-26 | **Nomenclatura y orden de ejecución del SQL** | En `app/esquema_db/` los archivos numerados se ejecutan en orden ascendente: `001_esquema_minimo.sql` (DDL), `002_ajuste_enum_genero.sql` (migración del enum), `003_seed_catalogos_base.sql`, `004_seed_personas_elencos.sql` y `005_seed_presentaciones.sql` (seeds). Los cambios posteriores al esquema empiezan en `006_...`; los archivos ya aplicados no se editan. `consultas_verificacion.sql` no lleva numeración de migración, es de solo lectura y no modifica la base. `documentacion/previos/` es referencia histórica y no se ejecuta. En el Sprint 0 el SQL se ejecutó desde el SQL Editor de Supabase (DS-07, DS-10, DS-12, DS-08). |
+| D-27 | **Catálogo de género** | `genero_enum` queda con los valores `Masculino`, `Femenino` y `Divergencias`; se eliminó `Ninguno de los anteriores` mediante la migración `002_ajuste_enum_genero.sql`. El Excel fuente se normalizó (`Maculino` → `Masculino`, `Divergencia` → `Divergencias`, `publico` → `Publico`, espacios y typos menores) (DS-11). |
+| D-28 | **Campos especiales de `presentacion`** | `url_youtube text` nullable con un enlace principal por presentación; `completada boolean DEFAULT TRUE` donde `false` significa rutina no completada o interrumpida por cualquier causa, con detalle en `observacion`; `duracion interval` tomada del registro oficial de YouTube; `videoregistro` y `participacion_animador` con sus enums/booleanos según la fuente (DS-04, DS-05, DS-13, DS-17). |
+| D-29 | **Fuentes y criterios de curaduría** | `documentacion/datos/datos_fuente_humor_chile.xlsx` es la base editable de datos; las URLs de la hoja `Fuente` son fuentes globales de referencia. No se inventa información: lo no respaldado queda `NULL` o no se inserta y se deriva a `datos_por_confirmar.xlsx`. La carga inicial cubre `FVM2026` y `FVM2025` (12 presentaciones, 21 premios, 12 personas/elencos individuales y un elenco de animadores compartido); los premios, duraciones y observaciones se toman del Excel. El detalle está en `documentacion/05_fuentes_y_curaduria.md` (DS-13 a DS-15, DS-17). |
+| D-30 | **Datos pendientes centralizados** | `documentacion/datos/datos_por_confirmar.xlsx` (hoja `Por_confirmar`) registra los datos faltantes o provisionales para investigarlos después: `festival.dia_inicio`, nacimiento de Pam Pam, nombre artístico y apellido de George Harris, fuente faltante de Rodrigo Villegas, fechas provisionales de `integrante_elenco_humor.fecha_inicio`, observación faltante de George Harris y posibles colaboraciones (DS-16). |
 
 ### 8.2 Decisiones propuestas, pendientes de confirmación
 
@@ -210,23 +218,40 @@ Ninguna por ahora. Las próximas decisiones se registrarán cuando corresponda.
 
 ---
 
-## 9. Estructura del repositorio (según D-09)
+## 9. Estructura del repositorio (según D-09 y D-26)
 
 ```
 Humor_Chile/
 ├── .gitignore
+├── .env.example              ← plantilla de configuración (sin credenciales)
 ├── README.md
 ├── BRIEF.md                  ← este documento
-├── documentacion/            ← documentación, diagramas, decisiones (a refinar)
-├── <entorno virtual>/        ← p. ej. .venv/
+├── requirements.tx / requirements-dev.txt
+├── documentacion/
+│   ├── 01_bl_sprint0.md
+│   ├── 02_configuracion_supabase.md
+│   ├── 03_verificacion_sprint0.md
+│   ├── 04_modelo_datos_sprint0.md
+│   ├── 05_fuentes_y_curaduria.md
+│   ├── datos/
+│   │   ├── datos_fuente_humor_chile.xlsx
+│   │   └── datos_por_confirmar.xlsx
+│   └── previos/              ← referencia histórica; no se ejecuta ni se usa como fuente de carga
+├── <entorno virtual>/        ← p. ej. venv/ o .venv/ (ignorado por Git)
 └── app/
-    ├── src/                  ← solo código fuente
+    ├── main.py               ← iniciador de la app web
+    ├── src/                  ← solo código fuente (se desarrollará en hitos siguientes)
     ├── tests/                ← si se usan
-    ├── esquema_db/           ← esquema SQL: migraciones y seed
-    └── main.py               ← iniciador de la app web (nombre a confirmar)
+    └── esquema_db/           ← esquema SQL: migraciones, seeds y consultas de verificación
+        ├── 001_esquema_minimo.sql
+        ├── 002_ajuste_enum_genero.sql
+        ├── 003_seed_catalogos_base.sql
+        ├── 004_seed_personas_elencos.sql
+        ├── 005_seed_presentaciones.sql
+        └── consultas_verificacion.sql
 ```
 
-> Los nombres de archivo y la nomenclatura de migraciones dentro de `app/esquema_db/` se definirán al inicio del Hito 0.
+> La nomenclatura y el orden de ejecución de `app/esquema_db/` ya están definidos (D-26). `.env` existe solo en local y está ignorado por Git.
 
 ---
 
@@ -243,12 +268,12 @@ Humor_Chile/
 
 ## 11. Supuestos, observaciones y preguntas abiertas
 
-1. **Boceto SQL:** el archivo `SQL_codigo_.sql` es un borrador que aún no ejecuta (errores de sintaxis, referencias inexistentes, typos y checks invertidos, entre otros). Debe refinarse en el Hito 0; no es la fuente de verdad todavía. Ya se actualizaron la PK de `edicion_festival` a `varchar(7)` y su FK en `presentacion`. En el Hito 0 se moverá/renombrará dentro de `app/esquema_db/`.
+1. **Boceto SQL:** el archivo `SQL_codigo_.sql` fue un borrador descartado como fuente de verdad. El esquema realmente ejecutado en el Hito 0 es el de `app/esquema_db/` (`001_esquema_minimo.sql` y `002_ajuste_enum_genero.sql`), documentado en `documentacion/04_modelo_datos_sprint0.md`; los bocetos e imágenes anteriores quedan solo en `documentacion/previos/`.
 2. **Escala de calificación en el SQL:** el boceto aún usa checks de 1–7 (con typos); al implementar el Hito 3 deberá reflejar la escala −3 a +3. Las tablas de calificaciones no se tocan en la primera fase.
 3. **Horizonte de datos:** "década 2023–2027"; a diciembre de 2026 la edición 2027 no se ha realizado. Se cargará cuando exista.
 4. **Tablas de usuarios en el modelo:** el boceto incluye `usuario`, `calificacion_*`, `sugerencia`. No se implementan hasta el Hito 3; el modelo de usuario deberá adaptarse a Supabase Auth (`auth.users` + perfil).
 5. **`calificacion_elenco` vs `calificacion_presentacion`:** confirmado que son independientes; conviene documentar cómo se agregan en rankings cuando llegue el Hito 3.
-6. **Nomenclatura de archivos y migraciones** dentro de `app/esquema_db/`: a definir en el Hito 0.
+6. **Nomenclatura de archivos y migraciones** dentro de `app/esquema_db/`: definida en D-26 y aplicada en el Sprint 0 (archivos numerados en orden ascendente, cambios futuros desde `006_...`, `consultas_verificacion.sql` de solo lectura).
 7. **HTMX:** admitido como mejora progresiva opcional (D-22); no se incluye por defecto en los Hitos 0–1 hasta que exista un caso de uso concreto que lo justifique.
 
 ---

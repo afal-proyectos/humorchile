@@ -50,9 +50,9 @@ Para el Sprint 0 se usará el **SQL Editor de Supabase** (sin instalar cliente P
 1. En el panel de Supabase, abrir **SQL Editor** y crear una consulta nueva.
 2. Ejecutar los archivos de `app/esquema_db/` **en orden ascendente** (primero las migraciones y después los seeds), copiando el contenido completo de cada archivo en una consulta y revisando que termine sin errores antes de pasar al siguiente.
 3. No ejecutar archivos de `documentacion/previos/`: son solo referencia histórica (DS-08).
-4. Cuando existan, los cambios posteriores al esquema se aplicarán como archivos nuevos numerados (`005_...`, etc.).
+4. Los cambios posteriores al esquema se aplicarán como archivos nuevos numerados (`006_...` en adelante); los archivos ya aplicados no se editan.
 
-Archivos del Sprint 0 (migraciones y seeds creados en HU0.4–HU0.7; `consultas_verificacion.sql` se creará en HU0.8):
+Archivos del Sprint 0 (migraciones y seeds ejecutados en HU0.4–HU0.7; `consultas_verificacion.sql` creado en HU0.8):
 
 - `app/esquema_db/001_esquema_minimo.sql`
 - `app/esquema_db/002_ajuste_enum_genero.sql`
@@ -72,6 +72,10 @@ Archivos del Sprint 0 (migraciones y seeds creados en HU0.4–HU0.7; `consultas_
 | 28-12-2026 | `app/esquema_db/003_seed_catalogos_base.sql` | OK: cargados festival, ediciones `FVM2026` y `FVM2025`, 3 países y 2 galardones sin errores. |
 | 28-12-2026 | `app/esquema_db/004_seed_personas_elencos.sql` | OK: cargadas 14 personas, 15 nacionalidades, 12 elencos de humor con sus integrantes, 1 elenco de animadores y sus 2 integrantes, sin errores. |
 | 29-12-2026 | `app/esquema_db/005_seed_presentaciones.sql` | OK: cargadas 12 presentaciones, 21 premios y 12 enlaces de YouTube, sin errores. |
+
+### 4.2 Reconstrucción desde cero (HU0.10)
+
+El procedimiento completo, con requisitos, configuración de `.env`, orden de ejecución y resultados esperados, está en el `README.md` (secciones 4 y 5). El registro de la prueba desde un esquema limpio está en `documentacion/06_prueba_reconstruccion.md`.
 
 ## 5. Prueba de conexión mínima
 

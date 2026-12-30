@@ -1,6 +1,6 @@
 # Brief del proyecto — Humor Chile
 
-> **Estado:** versión 1.3 (29-12-2026). Actualizada con las decisiones del Sprint 0 y el esquema realmente ejecutado en Supabase.
+> **Estado:** versión 1.4 (29-12-2026). Hito 0 / Sprint 0 cerrado con las decisiones, el esquema ejecutado y la prueba de reconstrucción documentados.
 > **Fuente:** conversación de kickoff, diagrama conceptual v2.0 y el esquema SQL ejecutado en `app/esquema_db/`. El documento borrador `.docx` fue descartado y no forma parte del proyecto; el SQL versionado y el diagrama del Sprint 0 son la guía del modelo.
 > **Uso:** documento de referencia para el desarrollo y para cualquier IA o colaborador que trabaje en el proyecto. Se actualiza a medida que se toman decisiones.
 
@@ -97,16 +97,18 @@ El proyecto se construye en **entregas funcionales incrementales**, en este orde
 
 ### Hito 0 — Datos y esquema mínimo
 
+**Estado:** completado — Sprint 0 cerrado el 29-12-2026 (`documentacion/01_bl_sprint0.md`).
+
 **Descripción:** refinar el boceto SQL actual y construir un subconjunto ejecutable del esquema en Supabase, con una edición del Festival de Viña cargada a mano (datos reales). Foco de aprendizaje: migraciones, DDL, consultas con JOINs. Se excluyen por ahora las tablas de usuarios, calificaciones, sugerencias y frases.
 
 **Criterios de aceptación generales:**
 
-- [ ] Las migraciones del subconjunto mínimo están versionadas en el repositorio (carpeta de esquema SQL dentro de `app/`).
-- [ ] El esquema mínimo se aplica sin errores en un proyecto Supabase desde cero.
-- [ ] Una edición del Festival de Viña (de 2023–2027) está cargada con datos reales mínimos: presentaciones, elencos, integrantes, animador(es), premios y enlaces a YouTube cuando existan.
-- [ ] Existen consultas de verificación (JOINs) documentadas que recuperan una presentación con su elenco, integrantes, premios, animador y enlace.
-- [ ] Las decisiones de modelado tomadas o corregidas durante el hito quedan documentadas.
-- [ ] Se definió y documentó la nomenclatura del repositorio (carpetas, archivos SQL, formato de llaves de edición).
+- [ok ] Las migraciones del subconjunto mínimo están versionadas en el repositorio (carpeta de esquema SQL dentro de `app/`).
+- [ok ] El esquema mínimo se aplica sin errores en un proyecto Supabase desde cero.
+- [ok ] Una edición del Festival de Viña (de 2023–2027) está cargada con datos reales mínimos: presentaciones, elencos, integrantes, animador(es), premios y enlaces a YouTube cuando existan.
+- [ok ] Existen consultas de verificación (JOINs) documentadas que recuperan una presentación con su elenco, integrantes, premios, animador y enlace.
+- [ok ] Las decisiones de modelado tomadas o corregidas durante el hito quedan documentadas.
+- [ok ] Se definió y documentó la nomenclatura del repositorio (carpetas, archivos SQL, formato de llaves de edición).
 
 ### Hito 1 — Catálogo de solo lectura (MVP)
 
@@ -212,6 +214,8 @@ El proyecto se construye en **entregas funcionales incrementales**, en este orde
 | D-29 | **Fuentes y criterios de curaduría** | `documentacion/datos/datos_fuente_humor_chile.xlsx` es la base editable de datos; las URLs de la hoja `Fuente` son fuentes globales de referencia. No se inventa información: lo no respaldado queda `NULL` o no se inserta y se deriva a `datos_por_confirmar.xlsx`. La carga inicial cubre `FVM2026` y `FVM2025` (12 presentaciones, 21 premios, 12 personas/elencos individuales y un elenco de animadores compartido); los premios, duraciones y observaciones se toman del Excel. El detalle está en `documentacion/05_fuentes_y_curaduria.md` (DS-13 a DS-15, DS-17). |
 | D-30 | **Datos pendientes centralizados** | `documentacion/datos/datos_por_confirmar.xlsx` (hoja `Por_confirmar`) registra los datos faltantes o provisionales para investigarlos después: `festival.dia_inicio`, nacimiento de Pam Pam, nombre artístico y apellido de George Harris, fuente faltante de Rodrigo Villegas, fechas provisionales de `integrante_elenco_humor.fecha_inicio`, observación faltante de George Harris y posibles colaboraciones (DS-16). |
 
+| D-31 | **Prueba de reconstrucción desde cero** | La reconstrucción del Sprint 0 se validó en un PostgreSQL local limpio (`humor_chile_prueba`, versión 18.4) administrado con pgAdmin 4, porque el plan Free de Supabase no permitía un segundo proyecto. El `README.md` documenta también las alternativas con `psql` y con Neon. El esquema es PostgreSQL estándar y no depende de funciones exclusivas de Supabase. | El esquema se reconstruye solo con los archivos de `app/esquema_db/` y las consultas de verificación devuelven los mismos resultados que en Supabase (`documentacion/06_prueba_reconstruccion.md`, DS-18). |
+
 ### 8.2 Decisiones propuestas, pendientes de confirmación
 
 Ninguna por ahora. Las próximas decisiones se registrarán cuando corresponda.
@@ -226,13 +230,14 @@ Humor_Chile/
 ├── .env.example              ← plantilla de configuración (sin credenciales)
 ├── README.md
 ├── BRIEF.md                  ← este documento
-├── requirements.tx / requirements-dev.txt
+├── requirements.txt / requirements-dev.txt
 ├── documentacion/
 │   ├── 01_bl_sprint0.md
 │   ├── 02_configuracion_supabase.md
 │   ├── 03_verificacion_sprint0.md
 │   ├── 04_modelo_datos_sprint0.md
 │   ├── 05_fuentes_y_curaduria.md
+│   ├── 06_prueba_reconstruccion.md
 │   ├── datos/
 │   │   ├── datos_fuente_humor_chile.xlsx
 │   │   └── datos_por_confirmar.xlsx

@@ -6,9 +6,9 @@
 | **Hito asociado** | Hito 0 — Datos y esquema mínimo |
 | **Sprint** | Sprint 0 (Hito de preparación) |
 | **Rama de trabajo** | `primer entregable` |
-| **Estado** | Planificado |
-| **Fecha de inicio** | — |
-| **Fecha de cierre** | — |
+| **Estado** | Cerrado |
+| **Fecha de inicio** | 22-12-2026 |
+| **Fecha de cierre** | 29-12-2026 |
 | **Documento base** | `BRIEF.md` |
 
 ---
@@ -28,12 +28,12 @@
 
 ### Criterios de aceptación del hito (desde `BRIEF.md`)
 
-- [ ] Las migraciones del subconjunto mínimo están versionadas en el repositorio (carpeta `app/esquema_db/`).
-- [ ] El esquema mínimo se aplica sin errores en un proyecto Supabase desde cero.
-- [ ] Una edición del Festival de Viña (de 2023–2027) está cargada con datos reales mínimos: presentaciones, elencos, integrantes, animador(es), premios y enlaces a YouTube cuando existan.
-- [ ] Existen consultas de verificación (JOINs) documentadas que recuperan una presentación con su elenco, integrantes, premios, animador y enlace.
-- [ ] Las decisiones de modelado tomadas o corregidas durante el hito quedan documentadas.
-- [ ] Se definió y documentó la nomenclatura del repositorio (carpetas, archivos SQL, formato de llaves de edición).
+- [ok ] Las migraciones del subconjunto mínimo están versionadas en el repositorio (carpeta `app/esquema_db/`).
+- [ok ] El esquema mínimo se aplica sin errores en un proyecto Supabase desde cero.
+- [ok ] Una edición del Festival de Viña (de 2023–2027) está cargada con datos reales mínimos: presentaciones, elencos, integrantes, animador(es), premios y enlaces a YouTube cuando existan.
+- [ok ] Existen consultas de verificación (JOINs) documentadas que recuperan una presentación con su elenco, integrantes, premios, animador y enlace.
+- [ok ] Las decisiones de modelado tomadas o corregidas durante el hito quedan documentadas.
+- [ok ] Se definió y documentó la nomenclatura del repositorio (carpetas, archivos SQL, formato de llaves de edición).
 
 ---
 
@@ -162,11 +162,11 @@
 
 **Criterios de aceptación:**
 
-- [ ] El README describe requisitos, configuración de `.env` y el orden exacto para ejecutar migraciones y seeds.
-- [ ] Se realizó una prueba de reconstrucción desde un esquema limpio siguiendo solo el README y los archivos del repositorio, sin pasos manuales no documentados.
-- [ ] Tras la reconstrucción, las consultas de verificación de HU0.8 devuelven los mismos resultados esperados.
-- [ ] No hay credenciales, secretos ni datos temporales versionados.
-- [ ] Los archivos SQL y el README tienen la nomenclatura y el orden definidos en HU0.2.
+- [ok ] El README describe requisitos, configuración de `.env` y el orden exacto para ejecutar migraciones y seeds.
+- [ok ] Se realizó una prueba de reconstrucción desde un esquema limpio siguiendo solo el README y los archivos del repositorio, sin pasos manuales no documentados.
+- [ok ] Tras la reconstrucción, las consultas de verificación de HU0.8 devuelven los mismos resultados esperados.
+- [ok ] No hay credenciales, secretos ni datos temporales versionados.
+- [ok ] Los archivos SQL y el README tienen la nomenclatura y el orden definidos en HU0.2.
 
 ### HU0.11 — Cerrar el sprint y preparar el push de la rama
 
@@ -174,12 +174,12 @@
 
 **Criterios de aceptación:**
 
-- [ ] Todos los criterios de aceptación de las historias HU0.1–HU0.10 están marcados.
-- [ ] Todos los criterios de aceptación del Hito 0 (sección 1) están verificados.
-- [ ] **Decisiones de Sprint** está volcado en `BRIEF.md` y **Notas del sprint** contiene pendientes e ideas para los siguientes sprints.
-- [ ] El árbol de trabajo está limpio (sin archivos temporales ni secretos sin versionar) y los commits locales están ordenados.
-- [ ] La rama `primer entregable` está lista para push; el autor confirma y realiza el push a GitHub (requisito para avanzar al Sprint 1).
-- [ ] La cabecera de este documento queda con estado **Cerrado** y fecha de cierre.
+- [ok ] Todos los criterios de aceptación de las historias HU0.1–HU0.10 están marcados.
+- [ok ] Todos los criterios de aceptación del Hito 0 (sección 1) están verificados.
+- [ok ] **Decisiones de Sprint** está volcado en `BRIEF.md` y **Notas del sprint** contiene pendientes e ideas para los siguientes sprints.
+- [ok ] El árbol de trabajo está limpio (sin archivos temporales ni secretos sin versionar) y los commits locales están ordenados.
+- [ok ] La rama `primer entregable` está lista para push; el autor confirma y realiza el push a GitHub (requisito para avanzar al Sprint 1).
+- [ok ] La cabecera de este documento queda con estado **Cerrado** y fecha de cierre.
 
 ---
 
@@ -208,6 +208,7 @@
 | 28-12-2026 | DS-15 | **Carga de personas y elencos (HU0.6)**: 12 elencos individuales con un integrante cada uno; `fecha_inicio` = fecha de la presentación del elenco y `fecha_fin` = `NULL`; un solo `elenco_animador` (`comentario = 'Araneda y Doggenweiler'`) compartido por ambas ediciones; `nacionalidad_orden` 1 = principal y 2 = segunda; `Pam Pam.fecha_nacimiento_p = NULL` porque el Excel solo indica que posiblemente nació en 1985; `George Harris.nombre_artistico = NULL` porque la celda está vacía en el Excel; no se inventan colaboraciones. | Mantener los datos respaldados por la fuente y evitar inventar fechas o atributos; las ausencias quedan documentadas en `004_seed_personas_elencos.sql` y en esta decisión. | HU0.6 |
 | 28-12-2026 | DS-16 | **Registro de datos por confirmar**: crear y mantener `documentacion/datos/datos_por_confirmar.xlsx` (hoja `Por_confirmar`) para anotar los datos faltantes o provisionales que se buscarán en otras fuentes. Incluye `festival.dia_inicio`, nacimiento de Pam Pam, nombre artístico y apellido de George Harris, fuente faltante de Rodrigo Villegas, las 12 fechas provisionales de `integrante_elenco_humor.fecha_inicio`, la observación faltante de George Harris y posibles colaboraciones. | Separar los datos confirmados de los pendientes de investigación sin frenar el avance del Sprint 0. | HU0.6, HU0.7, HU0.9 |
 | 28-12-2026 | DS-17 | **Carga de presentaciones y premios (HU0.7)**: 12 presentaciones (6 por edición), duración como `interval` del registro de YouTube, `completada` y `observacion` según Excel, `participacion_animador = FALSE`, `videoregistro = 'Completo'` y un enlace de YouTube por presentación. Premios: 21 filas en `presentacion_galardon` (2026: todas con 1 Plata y 1 Oro; 2025: George Harris sin premios, Pam Pam solo Plata, el resto con 1 Plata y 1 Oro). No se insertan colaboraciones porque la fuente no las registra. | Traspasar fielmente los datos disponibles y dejar lo faltante en `datos_por_confirmar.xlsx`; el seed 005 queda listo para ejecutar. | HU0.7, HU0.8 |
+| 29-12-2026 | DS-18 | **Entorno de la prueba de reconstrucción (HU0.10)**: se realiza en un PostgreSQL local limpio (`humor_chile_prueba`) administrado con pgAdmin 4, porque el plan Free de Supabase no permite un segundo proyecto en este caso. El README documenta también la alternativa con `psql` y con Neon. | El esquema del Sprint 0 es PostgreSQL estándar y no depende de funciones exclusivas de Supabase; la prueba local valida la reproducibilidad sin tocar la base principal. | HU0.10 |
 
 ### 3.2 Clasificación de tablas
 
@@ -309,3 +310,12 @@ Reglas:
 - [ ] Revisar longitudes con datos reales (`varchar(50)` en nombres, `varchar(200)` en observaciones/comentarios); si quedan cortas, crear migración para ampliarlas o usar `text`.
 - [ ] Historial de reingresos en `integrante_elenco_humor`: la PK `(id_elenco_humor, id_persona)` admite una sola vigencia por persona/elenco; revisar si se necesita más adelante.
 - [ ] La guía `04_guia_supabase.sql` conserva el modelo completo y `NOT NULL` más estrictos; no se edita ahora. Las diferencias con el esquema ejecutable quedan documentadas en DS-06 y DS-09.
+
+**Pendientes al cierre del Sprint 0:**
+
+- [ ] Investigar y confirmar los datos registrados en `documentacion/datos/datos_por_confirmar.xlsx`: `festival.dia_inicio`, nacimiento de Pam Pam, nombre artístico y apellido de George Harris, fuente de Rodrigo Villegas, fechas provisionales de `integrante_elenco_humor.fecha_inicio`, observación faltante de George Harris y posibles colaboraciones.
+- [ ] Al retomar el Hito 1, definir la arquitectura de la app web (FastAPI + Jinja2 + HTML/CSS) sin agregar tablas ni funcionalidades de hitos posteriores.
+- [ ] Mantener la base principal en Supabase; `humor_chile_prueba` (PostgreSQL local 18.4) fue solo el entorno de la prueba de reconstrucción de HU0.10.
+- [ ] Cerrar el push de la rama `primer entregable` antes de abrir el Sprint 1.
+
+**Cierre del Sprint 0 (29-12-2026):** HU0.1–HU0.11 cerradas; esquema, seeds, consultas de verificación, documentación y prueba de reconstrucción completados y registrados.

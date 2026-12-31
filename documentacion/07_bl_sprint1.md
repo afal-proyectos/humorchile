@@ -68,12 +68,12 @@
 
 **Criterios de aceptación:**
 
-- [ ] Se elige e implementa un cliente PostgreSQL para Python (por ejemplo `psycopg`) y la conexión usa `DATABASE_URL` desde variables de entorno; las credenciales no aparecen en código, plantillas ni logs.
-- [ ] Existen consultas de lectura para obtener: (a) ediciones con sus datos básicos; (b) presentaciones de una edición con fecha, elenco y premios; (c) detalle de una presentación con festival/edición, fecha, elenco de humor e integrantes, animador(es) e integrantes, premios y URL de YouTube.
-- [ ] Todas las operaciones de la app son `SELECT` (solo lectura); la aplicación no crea ni modifica tablas, datos ni el esquema.
-- [ ] Las consultas se verifican contra la base cargada y devuelven lo esperado para `FVM2026` y `FVM2025` (6 presentaciones por edición, 12 en total).
-- [ ] Los valores nulos o ausentes se manejan sin inventar datos (por ejemplo: George Harris sin premios, Pam Pam solo con Gaviota de Plata, observación o URL nullable).
-- [ ] Las conexiones se cierran correctamente y los errores de conexión/consulta no exponen credenciales ni trazas internas al visitante.
+- [ok] Se elige e implementa un cliente PostgreSQL para Python (por ejemplo `psycopg`) y la conexión usa `DATABASE_URL` desde variables de entorno; las credenciales no aparecen en código, plantillas ni logs.
+- [ok] Existen consultas de lectura para obtener: (a) ediciones con sus datos básicos; (b) presentaciones de una edición con fecha, elenco y premios; (c) detalle de una presentación con festival/edición, fecha, elenco de humor e integrantes, animador(es) e integrantes, premios y URL de YouTube.
+- [ok] Todas las operaciones de la app son `SELECT` (solo lectura); la aplicación no crea ni modifica tablas, datos ni el esquema.
+- [ok] Las consultas se verifican contra la base cargada y devuelven lo esperado para `FVM2026` y `FVM2025` (6 presentaciones por edición, 12 en total).
+- [ok] Los valores nulos o ausentes se manejan sin inventar datos (por ejemplo: George Harris sin premios, Pam Pam solo con Gaviota de Plata, observación o URL nullable).
+- [ok] Las conexiones se cierran correctamente y los errores de conexión/consulta no exponen credenciales ni trazas internas al visitante.
 
 ### HU03 — Implementar la portada con listado de ediciones
 
@@ -81,11 +81,11 @@
 
 **Criterios de aceptación:**
 
-- [ ] La ruta `/` responde 200 sin iniciar sesión y lista las ediciones cargadas desde la base, ordenadas de la más reciente a la más antigua.
-- [ ] Cada edición muestra número/año y fechas de inicio y término disponibles, y enlaza al listado de presentaciones de esa edición.
-- [ ] Si no hay ediciones, se muestra un estado vacío claro y comprensible, sin error.
-- [ ] La portada usa la plantilla base y el estilo definido, con encabezado del proyecto y navegación mínima.
-- [ ] Los datos de las ediciones no están hardcodeados en las plantillas: provienen de la consulta a la base.
+- [ok] La ruta `/` responde 200 sin iniciar sesión y lista las ediciones cargadas desde la base, ordenadas de la más reciente a la más antigua.
+- [ok] Cada edición muestra número/año y fechas de inicio y término disponibles, y enlaza al listado de presentaciones de esa edición.
+- [ok] Si no hay ediciones, se muestra un estado vacío claro y comprensible, sin error.
+- [ok] La portada usa la plantilla base y el estilo definido, con encabezado del proyecto y navegación mínima.
+- [ok] Los datos de las ediciones no están hardcodeados en las plantillas: provienen de la consulta a la base.
 
 ### HU04 — Implementar el listado de presentaciones por edición
 
@@ -208,6 +208,8 @@
 | Fecha | Código | Decisión | Motivo / impacto | Historia relacionada |
 |---|---|---|---|---|
 | 31-12-2026 | DS-19 | Estructura mínima de la app (HU01): `app/main.py` es el iniciador; `app/src/web.py` define la instancia FastAPI, la configuración y las rutas; plantillas Jinja2 en `app/src/templates/` y estáticos en `app/src/static/`; pruebas en `app/tests/`. Arranque local con `uvicorn app.main:app --reload` (recomendado) o `python app/main.py` (alternativa). Dependencias separadas en `requirements.txt` (ejecución) y `requirements-dev.txt` (desarrollo y pruebas). | Ubicación acordada para plantillas y estáticos, arranque local reproducible y dependencias reales separadas; sin capas ni abstracciones adicionales. | HU01 |
+| 31-12-2026 | DS-20 | Capa de consulta de solo lectura (HU02): `psycopg` v3 sin ORM en `app/src/db.py`; conexión con `DATABASE_URL` desde `.env`, `connect_timeout=10`, transacciones en modo solo lectura (`read_only = True`) y cierre garantizado de la conexión; consultas parametrizadas; funciones `listar_ediciones()`, `obtener_edicion()`, `listar_presentaciones_por_edicion()` y `obtener_presentacion()`; los errores se convierten en `ErrorBaseDatos` con mensaje seguro y los logs solo registran tipo y `sqlstate`, nunca la cadena de conexión ni el error original. | Cliente más simple posible, lectura garantizada por sesión y sin exposición de credenciales o trazas al visitante. | HU02 |
+| 31-12-2026 | DS-21 | Portada de ediciones (HU03): `/` obtiene las ediciones con `listar_ediciones()` (ordenadas por número de edición descendente), muestra número/año, código, rango de fechas y total de presentaciones, con enlace a `/ediciones/<id_edicion_festival>`; incluye estado vacío cuando no hay ediciones. Las fechas se formatean en español en `app/src/formato.py` sin depender del locale del sistema. | Portada alimentada desde la base, sin datos hardcodeados y con formato de fechas portable entre Windows y Linux. | HU03 |
 
 ### 3.2 Base técnica y decisiones heredadas de `BRIEF.md`
 

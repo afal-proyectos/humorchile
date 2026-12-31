@@ -1,16 +1,40 @@
 {% extends "base.html" %}
 
-{% block title %}Inicio — Humor Chile{% endblock %}
+{% block title %}Ediciones — Humor Chile{% endblock %}
 
 {% block content %}
-<section class="panel">
-    <h1>Catálogo de humor chileno</h1>
-    <p>
-        Catálogo de solo lectura sobre las rutinas de humor del Festival Internacional
-        de la Canción de Viña del Mar.
+<section aria-labelledby="titulo-ediciones">
+    <h1 id="titulo-ediciones">Ediciones del Festival de Viña del Mar</h1>
+    <p class="texto-suave">Selecciona una edición para explorar las presentaciones de humor.</p>
+
+    {% if ediciones %}
+    <ul class="lista-ediciones">
+        {% for edicion in ediciones %}
+        <li class="tarjeta-edicion">
+            <h2 class="tarjeta-titulo">
+                <a href="/ediciones/{{ edicion.id_edicion_festival }}">{% if edicion.num_edicion_festival %}{{ edicion.num_edicion_festival }}.ª edición{% if anio_edicion(edicion) %} · {{ anio_edicion(edicion) }}{% endif %}{% else %}Edición {{ anio_edicion(edicion) or edicion.id_edicion_festival }}{% endif %}</a>
+            </h2>
+            <p class="tarjeta-meta">
+                <span class="etiqueta">{{ edicion.id_edicion_festival }}</span>
+                <span>{{ formatear_rango_fechas(edicion.dia_inicio, edicion.dia_termino) }}</span>
+            </p>
+            <p class="tarjeta-meta">
+                {% if edicion.total_presentaciones %}
+                    {{ edicion.total_presentaciones }} {% if edicion.total_presentaciones == 1 %}presentación{% else %}presentaciones{% endif %}
+                {% else %}
+                    Sin presentaciones registradas
+                {% endif %}
+            </p>
+            <p class="tarjeta-accion">
+                <a href="/ediciones/{{ edicion.id_edicion_festival }}">Ver presentaciones</a>
+            </p>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p class="estado-vacio">
+        Todavía no hay ediciones cargadas en el catálogo. Vuelve a revisar más adelante.
     </p>
-    <p class="texto-suave">
-        El listado de ediciones disponibles se habilitará en la siguiente etapa.
-    </p>
+    {% endif %}
 </section>
 {% endblock %}

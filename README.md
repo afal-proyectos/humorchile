@@ -63,6 +63,7 @@ Humor_Chile/
     ├── main.py                  ← iniciador de la app web
     ├── src/                     ← código fuente de la app
     │   ├── web.py               ← instancia FastAPI, configuración y rutas
+    │   ├── db.py                ← consultas de solo lectura a PostgreSQL
     │   ├── templates/           ← plantillas Jinja2 (base.html, inicio.html)
     │   └── static/
     │       └── css/estilos.css  ← hoja de estilos

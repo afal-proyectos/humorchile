@@ -5,7 +5,7 @@ Proyecto web personal y de portafolio sobre las **rutinas de humor** y los **art
 La primera versión será un catálogo público de **solo lectura** (presentaciones, elencos, personas, animadores, premios, ediciones y enlaces a YouTube), sin registro de usuarios ni calificaciones. El desarrollo sigue los hitos y decisiones registrados en [`BRIEF.md`](BRIEF.md).
 
 - **Inicio del desarrollo:** 22-12-2026
-- **Estado:** Sprint 1 en desarrollo (HU01–HU08 implementadas; pendientes despliegue y cierre). El esquema mínimo (13 tablas y 4 enums) y los datos de `FVM2026` y `FVM2025` están cargados en Supabase.
+- **Estado:** Sprint 1 en desarrollo (HU01–HU09 implementadas; pendientes prueba de humo en Linux Mint y cierre). El esquema mínimo (13 tablas y 4 enums) y los datos de `FVM2026` y `FVM2025` están cargados en Supabase.
 
 ## 1. Alcance actual (Sprint 1)
 
@@ -46,6 +46,7 @@ Humor_Chile/
 ├── BRIEF.md                     ← alcance, hitos y decisiones de diseño
 ├── README.md                    ← este archivo
 ├── pytest.ini                   ← configuración de pytest (pruebas en app/tests)
+├── render.yaml                  ← Blueprint de despliegue en Render (plan Free)
 ├── requirements.txt
 ├── requirements-dev.txt
 ├── documentacion/
@@ -295,7 +296,48 @@ Abrir `app/esquema_db/consultas_verificacion.sql` y ejecutar en el editor SQL **
 
 El resultado detallado de la verificación sobre la base principal está en `documentacion/03_verificacion_sprint0.md`. El registro de la prueba de reconstrucción desde cero se lleva en `documentacion/06_prueba_reconstruccion.md`.
 
-## 7. Datos y documentación
+## 7. Desplegar en Render (plan Free)
+
+El repositorio incluye `render.yaml`, un **Blueprint** de Render que crea un servicio web Python gratuito conectado a la rama `main` de GitHub. Las credenciales no se versionan: `DATABASE_URL` se define únicamente en el panel de Render.
+
+### 7.1 Requisitos previos
+
+1. Repositorio en GitHub con la rama `main` actualizada (debe incluir `render.yaml`).
+2. Cuenta en Render (<https://render.com>) creada e idealmente vinculada a GitHub.
+3. Tener a mano la cadena `DATABASE_URL` de Supabase (**Project Settings → Database → Connection string → URI**, variante **Session pooler**, puerto `5432`), con la contraseña real. No pegarla en archivos del repositorio, issues ni chats.
+
+### 7.2 Crear el servicio con Blueprint (pasos manuales)
+
+1. En el panel de Render, pulsar **New +** → **Blueprint**.
+2. Conectar la cuenta de GitHub y seleccionar el repositorio `Humor_Chile`.
+3. Elegir la rama `main`. Render detecta `render.yaml` y muestra el servicio `humor-chile` con plan **Free**.
+4. En las variables de entorno solicitadas, completar `DATABASE_URL` con la cadena de Supabase. Si el panel lo permite, marcarla como secreto. Dejar `PYTHON_VERSION` con el valor del archivo.
+5. Pulsar **Apply** / **Create Blueprint** y esperar a que el despliegue termine en estado **Live**. Render ejecuta:
+   - Build: `pip install -r requirements.txt`
+   - Inicio: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+6. Copiar la URL pública HTTPS asignada (por ejemplo `https://humor-chile.onrender.com`).
+
+> Si el nombre `humor-chile` ya está tomado globalmente en Render, el panel o el Blueprint pedirán cambiarlo; la URL cambiará en consecuencia. Si `PYTHON_VERSION` no está disponible en Render, ajustar a la última versión `3.13.x` soportada que muestre el panel o su documentación.
+
+### 7.3 Verificación en la URL pública
+
+1. Abrir la URL y comprobar que aparece la portada con `FVM2026` y `FVM2025`, el aviso de arranque en frío (D-23) y el CSS aplicado.
+2. Recorrer `/ediciones/FVM2026` y `/ediciones/FVM2025` (6 presentaciones cada una).
+3. Abrir el detalle de **Stefan Kramer** (con premios y enlace a YouTube), **George Harris** (sin premios, no completada, sin observación) y **Pam Pam** (solo Gaviota de Plata).
+4. Probar `/presentaciones/999999` y una ruta inexistente: deben mostrar la página 404 del sitio, sin trazas ni detalles internos.
+5. Revisar **Logs** en Render: no deben aparecer cadenas de conexión ni contraseñas.
+
+### 7.4 Arranque en frío, actualizaciones y solución de problemas
+
+- **Arranque en frío:** el plan Free de Render suspende el servicio tras un periodo de inactividad. La primera visita puede tardar ~40 s; por eso el sitio muestra el aviso de D-23 en todas las páginas. Las visitas siguientes responden con normalidad.
+- **Actualizaciones:** al hacer push o fusionar cambios en `main`, Render redespliega automáticamente (se puede desactivar o lanzar un deploy manual desde el panel).
+- **Cambiar variables:** editar `DATABASE_URL` en **Environment** del servicio y guardar; Render reinicia la app. Nunca subir el valor al repositorio.
+- **Error de autenticación con Supabase:** revisar la contraseña y codificar caracteres reservados en la URI (`[` → `%5B`, `]` → `%5D`, `@` → `%40`, `#` → `%23`, `%` → `%25`) o resetear la contraseña en Supabase.
+- **Error de conexión/SSL:** agregar `?sslmode=require` al final de `DATABASE_URL` (si la cadena ya tiene `?`, usar `&sslmode=require`).
+- **Respuesta 503 «Catálogo no disponible temporalmente»:** indica que la app no pudo consultar la base; revisar `DATABASE_URL` en Environment, que el proyecto de Supabase esté activo y los logs del servicio.
+- **Rollback:** desde **Deploys** se puede volver a un despliegue anterior si una versión nueva falla.
+
+## 8. Datos y documentación
 
 - **Fuente editable de datos:** `documentacion/datos/datos_fuente_humor_chile.xlsx`.
 - **Datos pendientes de confirmar:** `documentacion/datos/datos_por_confirmar.xlsx`.
@@ -305,6 +347,6 @@ El resultado detallado de la verificación sobre la base principal está en `doc
 - **Backlog y decisiones del Sprint 0:** `documentacion/01_bl_sprint0.md`.
 - **Decisiones de diseño del proyecto:** `BRIEF.md` (sección 8).
 
-## 8. Próximos pasos
+## 9. Próximos pasos
 
-- Continuar el Sprint 1 según `documentacion/07_bl_sprint1.md`: despliegue en Render Free, prueba de humo en Linux Mint y cierre del sprint.
+- Continuar el Sprint 1 según `documentacion/07_bl_sprint1.md`: prueba de humo en Linux Mint y cierre del sprint.

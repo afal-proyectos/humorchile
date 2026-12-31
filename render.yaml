@@ -1,0 +1,16 @@
+# Configuración del servicio web en Render (plan Free).
+# Los valores reales de DATABASE_URL NO se guardan aquí: se configuran en el
+# panel de Render (Environment) al crear el Blueprint, gracias a sync: false.
+services:
+  - type: web
+    name: humor-chile
+    runtime: python
+    plan: free
+    autoDeploy: true
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: PYTHON_VERSION
+        value: 3.13.13

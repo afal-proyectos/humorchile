@@ -310,14 +310,14 @@ El repositorio incluye `render.yaml`, un **Blueprint** de Render que crea un ser
 
 1. En el panel de Render, pulsar **New +** → **Blueprint**.
 2. Conectar la cuenta de GitHub y seleccionar el repositorio `Humor_Chile`.
-3. Elegir la rama `main`. Render detecta `render.yaml` y muestra el servicio `humor-chile` con plan **Free**.
+3. Elegir la rama `main`. Render detecta `render.yaml` y muestra el servicio `humorchile` con plan **Free**.
 4. En las variables de entorno solicitadas, completar `DATABASE_URL` con la cadena de Supabase. Si el panel lo permite, marcarla como secreto. Dejar `PYTHON_VERSION` con el valor del archivo.
 5. Pulsar **Apply** / **Create Blueprint** y esperar a que el despliegue termine en estado **Live**. Render ejecuta:
    - Build: `pip install -r requirements.txt`
    - Inicio: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
-6. Copiar la URL pública HTTPS asignada (por ejemplo `https://humor-chile.onrender.com`).
+6. Copiar la URL pública HTTPS asignada (por ejemplo `https://humorchile.onrender.com`).
 
-> Si el nombre `humor-chile` ya está tomado globalmente en Render, el panel o el Blueprint pedirán cambiarlo; la URL cambiará en consecuencia. Si `PYTHON_VERSION` no está disponible en Render, ajustar a la última versión `3.13.x` soportada que muestre el panel o su documentación.
+> Si el nombre `humorchile` ya está tomado globalmente en Render, el panel o el Blueprint pedirán cambiarlo; la URL cambiará en consecuencia. Si `PYTHON_VERSION` no está disponible en Render, ajustar a la última versión `3.13.x` soportada que muestre el panel o su documentación.
 
 ### 7.3 Verificación en la URL pública
 

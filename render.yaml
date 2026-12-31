@@ -3,7 +3,7 @@
 # panel de Render (Environment) al crear el Blueprint, gracias a sync: false.
 services:
   - type: web
-    name: humor-chile
+    name: humorchile
     runtime: python
     plan: free
     autoDeploy: true

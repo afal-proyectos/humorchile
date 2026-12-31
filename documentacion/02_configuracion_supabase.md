@@ -20,7 +20,7 @@ Completar cuando el proyecto esté creado (no anotar contraseñas ni secretos aq
 
 1. Ingresar a [supabase.com](https://supabase.com) y crear una organización (si no existe) y un proyecto nuevo.
 2. Elegir el plan **Free**.
-3. Definir un nombre (sugerencia: `humor-chile`) y una **contraseña de base de datos fuerte**. Guardarla en un gestor de contraseñas; no compartirla por chat ni escribirla en archivos versionados.
+3. Definir un nombre (sugerencia: `humorchile`) y una **contraseña de base de datos fuerte**. Guardarla en un gestor de contraseñas; no compartirla por chat ni escribirla en archivos versionados.
 4. Elegir la región más cercana (idealmente Sudamérica).
 5. Esperar a que el proyecto termine de aprovisionarse.
 6. Anotar en la tabla de la sección 1: nombre, *project ref* y región.

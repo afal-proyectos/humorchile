@@ -5,7 +5,7 @@ Proyecto web personal y de portafolio sobre las **rutinas de humor** y los **art
 La primera versión será un catálogo público de **solo lectura** (presentaciones, elencos, personas, animadores, premios, ediciones y enlaces a YouTube), sin registro de usuarios ni calificaciones. El desarrollo sigue los hitos y decisiones registrados en [`BRIEF.md`](BRIEF.md).
 
 - **Inicio del desarrollo:** 22-12-2026
-- **Estado:** Sprint 1 en desarrollo (HU01: estructura mínima y arranque local de la app). El esquema mínimo (13 tablas y 4 enums) y los datos de `FVM2026` y `FVM2025` están cargados en Supabase.
+- **Estado:** Sprint 1 en desarrollo (HU01–HU08 implementadas; pendientes despliegue y cierre). El esquema mínimo (13 tablas y 4 enums) y los datos de `FVM2026` y `FVM2025` están cargados en Supabase.
 
 ## 1. Alcance actual (Sprint 1)
 
@@ -45,6 +45,7 @@ Humor_Chile/
 ├── .gitignore                   ← ignora .env, entornos virtuales y temporales
 ├── BRIEF.md                     ← alcance, hitos y decisiones de diseño
 ├── README.md                    ← este archivo
+├── pytest.ini                   ← configuración de pytest (pruebas en app/tests)
 ├── requirements.txt
 ├── requirements-dev.txt
 ├── documentacion/
@@ -67,6 +68,13 @@ Humor_Chile/
     │   ├── templates/           ← plantillas Jinja2 (base, inicio, edicion, presentacion, 404, error)
     │   └── static/
     │       └── css/estilos.css  ← hoja de estilos
+    ├── tests/                   ← pruebas pytest (unitarias e integración de solo lectura)
+    │   ├── conftest.py          ← cliente de pruebas y datos inyectados
+    │   ├── test_portada.py
+    │   ├── test_edicion.py
+    │   ├── test_presentacion.py
+    │   ├── test_errores.py
+    │   └── test_integracion.py  ← opcionales; requieren DATABASE_URL local
     └── esquema_db/              ← archivos SQL del proyecto
         ├── 001_esquema_minimo.sql
         ├── 002_ajuste_enum_genero.sql
@@ -156,6 +164,27 @@ python app/main.py
 La aplicación queda disponible en <http://127.0.0.1:8000>. La ruta inicial `/` responde con la página de inicio y el CSS se sirve desde `/static/css/estilos.css`.
 
 La configuración se lee de variables de entorno: en local, `python-dotenv` carga el archivo `.env` (creado a partir de `.env.example`). La app no requiere Node.js ni ningún build step.
+
+### 5.1 Ejecutar las pruebas automáticas
+
+Con el entorno virtual activado y las dependencias de `requirements-dev.txt` instaladas, desde la raíz del repositorio:
+
+```powershell
+pytest
+```
+
+El comando ejecuta todas las pruebas de `app/tests/` (configuradas en `pytest.ini`):
+
+- **Pruebas unitarias:** usan `TestClient` con datos inyectados (sin conectarse a PostgreSQL) y tardan menos de un segundo. Cubren portada, listado por edición, detalle de presentación, 404/405, datos nulos relevantes (George Harris sin premios, Pam Pam solo con Gaviota de Plata), estados vacíos, aviso de arranque en frío, errores 500/503, autoescape y logs sin credenciales.
+- **Pruebas de integración (marcador `integracion`):** verifican en modo **solo lectura** la base real (`FVM2026` y `FVM2025`, 12 presentaciones) y el recorrido web completo. Se ejecutan solo si hay `DATABASE_URL` en el entorno o en `.env`; si no existe, se omiten automáticamente. Contra Supabase remoto pueden tardar alrededor de dos minutos por la latencia de las conexiones.
+
+Para ejecutar solo las pruebas unitarias, sin tocar la base de datos:
+
+```powershell
+pytest -m "not integracion"
+```
+
+Las pruebas no contienen credenciales versionadas ni realizan operaciones de escritura sobre la base.
 
 ## 6. Crear la base de datos desde cero
 
@@ -278,4 +307,4 @@ El resultado detallado de la verificación sobre la base principal está en `doc
 
 ## 8. Próximos pasos
 
-- Continuar el Sprint 1 según `documentacion/07_bl_sprint1.md`: capa de consulta de solo lectura, portada, listado por edición, detalle de presentación, estilos, manejo de errores, pruebas, despliegue en Render Free y prueba de humo en Linux Mint.
+- Continuar el Sprint 1 según `documentacion/07_bl_sprint1.md`: despliegue en Render Free, prueba de humo en Linux Mint y cierre del sprint.

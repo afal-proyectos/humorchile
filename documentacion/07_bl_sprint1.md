@@ -143,11 +143,11 @@
 
 **Criterios de aceptación:**
 
-- [ ] Existen pruebas versionadas (por ejemplo con `pytest`) para portada, listado por edición y detalle de presentación, incluyendo casos 404 y datos nulos relevantes (George Harris sin premios, Pam Pam solo con Gaviota de Plata).
-- [ ] Las pruebas se ejecutan con un comando documentado en el `README.md` y pasan sin errores.
-- [ ] Se verifica manualmente el recorrido completo: portada → listado de edición → detalle de cada una de las 12 presentaciones con datos reales de `FVM2026` y `FVM2025`.
-- [ ] Las pruebas no dependen de credenciales versionadas ni modifican datos de la base.
-- [ ] El README documenta cómo ejecutar las pruebas en local.
+- [ok] Existen pruebas versionadas (por ejemplo con `pytest`) para portada, listado por edición y detalle de presentación, incluyendo casos 404 y datos nulos relevantes (George Harris sin premios, Pam Pam solo con Gaviota de Plata).
+- [ok] Las pruebas se ejecutan con un comando documentado en el `README.md` y pasan sin errores.
+- [ok] Se verifica manualmente el recorrido completo: portada → listado de edición → detalle de cada una de las 12 presentaciones con datos reales de `FVM2026` y `FVM2025`.
+- [ok] Las pruebas no dependen de credenciales versionadas ni modifican datos de la base.
+- [ok] El README documenta cómo ejecutar las pruebas en local.
 
 ### HU09 — Desplegar la aplicación en un hosting gratuito y documentar ejecución y despliegue
 

@@ -1,5 +1,6 @@
 """Aplicación web Humor Chile: instancia FastAPI, configuración y rutas."""
 
+import logging
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -7,8 +8,10 @@ from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from src.db import (
+    ErrorBaseDatos,
     listar_ediciones,
     listar_presentaciones_por_edicion,
     obtener_edicion,
@@ -25,6 +28,8 @@ from src.formato import (
 
 # Carga las variables de .env (si existe) en el entorno del proceso.
 load_dotenv()
+
+logger = logging.getLogger(__name__)
 
 BASE_DIR = Path(__file__).resolve().parent
 TEMPLATES_DIR = BASE_DIR / "templates"
@@ -47,6 +52,92 @@ def _pagina_404(request: Request, titulo: str, mensaje: str) -> HTMLResponse:
         "404.html",
         {"titulo": titulo, "mensaje": mensaje},
         status_code=404,
+    )
+
+
+def _pagina_error(
+    request: Request,
+    codigo: int | str,
+    titulo: str,
+    encabezado: str,
+    mensaje: str,
+    status_code: int,
+) -> HTMLResponse:
+    return templates.TemplateResponse(
+        request,
+        "error.html",
+        {
+            "titulo": titulo,
+            "codigo": codigo,
+            "encabezado": encabezado,
+            "mensaje": mensaje,
+        },
+        status_code=status_code,
+    )
+
+
+@app.exception_handler(StarletteHTTPException)
+async def manejar_error_http(request: Request, exc: StarletteHTTPException) -> HTMLResponse:
+    """Convierte errores HTTP (rutas inexistentes, métodos no permitidos) en páginas amigables."""
+    if exc.status_code == 404:
+        return _pagina_404(
+            request,
+            "Página no encontrada",
+            "La página solicitada no existe o no está disponible.",
+        )
+    if exc.status_code == 405:
+        return _pagina_error(
+            request,
+            405,
+            "Método no permitido",
+            "Método no permitido",
+            "La dirección existe, pero no admite este tipo de solicitud.",
+            405,
+        )
+    logger.warning("Error HTTP %s en %s", exc.status_code, request.url.path)
+    return _pagina_error(
+        request,
+        exc.status_code,
+        "No se pudo completar la solicitud",
+        "No se pudo completar la solicitud",
+        "La solicitud no pudo procesarse. Vuelve a intentarlo desde la portada.",
+        exc.status_code,
+    )
+
+
+@app.exception_handler(ErrorBaseDatos)
+async def manejar_error_base_datos(request: Request, exc: ErrorBaseDatos) -> HTMLResponse:
+    """Muestra un aviso temporal si la base de datos no responde, sin exponer detalles."""
+    logger.error(
+        "Fallo de base de datos en %s (%s).",
+        request.url.path,
+        type(exc).__name__,
+    )
+    return _pagina_error(
+        request,
+        "No disponible",
+        "Catálogo no disponible temporalmente",
+        "Catálogo no disponible temporalmente",
+        "No pudimos consultar el catálogo en este momento. Intenta nuevamente en unos instantes.",
+        503,
+    )
+
+
+@app.exception_handler(Exception)
+async def manejar_error_inesperado(request: Request, exc: Exception) -> HTMLResponse:
+    """Evita mostrar trazas o detalles internos ante errores no controlados."""
+    logger.error(
+        "Error interno no controlado en %s (%s).",
+        request.url.path,
+        type(exc).__name__,
+    )
+    return _pagina_error(
+        request,
+        500,
+        "Error interno",
+        "Algo salió mal",
+        "Ocurrió un problema inesperado al cargar la página. Vuelve a intentarlo desde la portada.",
+        500,
     )
 
 

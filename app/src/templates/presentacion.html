@@ -69,19 +69,19 @@
     </header>
 
     <div class="bloques-presentacion">
-        <section class="panel bloque-detalle" aria-labelledby="titulo-elenco-humor">
+        <section class="panel bloque-detalle bloque-elenco-humor" aria-labelledby="titulo-elenco-humor">
             <h2 id="titulo-elenco-humor">Elenco de humor</h2>
             <p class="bloque-principal">
-                <strong>{{ presentacion.nombre_elenco_humor or "Elenco sin nombre registrado" }}</strong>
+                <strong class="nombre-elenco">{{ presentacion.nombre_elenco_humor or "Elenco sin nombre registrado" }}</strong>
                 {% if presentacion.tipo_elenco_humor %}
-                <span class="etiqueta">{{ presentacion.tipo_elenco_humor }}</span>
+                <span class="etiqueta etiqueta-elenco">{{ presentacion.tipo_elenco_humor }}</span>
                 {% endif %}
             </p>
             <h3>Integrantes</h3>
             {% if presentacion.integrantes_humor %}
             <ul class="lista-personas">
                 {% for persona in presentacion.integrantes_humor %}
-                <li>{{ nombre_persona(persona) }}</li>
+                <li class="persona">{{ nombre_persona(persona) }}</li>
                 {% endfor %}
             </ul>
             {% else %}
@@ -89,18 +89,19 @@
             {% endif %}
         </section>
 
-        <section class="panel bloque-detalle" aria-labelledby="titulo-animadores">
+        <section class="panel bloque-detalle bloque-animadores" aria-labelledby="titulo-animadores">
             <h2 id="titulo-animadores">Animador(es)</h2>
             {% if presentacion.nombre_elenco_animador %}
             <p class="bloque-principal">
-                <strong>{{ presentacion.nombre_elenco_animador }}</strong>
+                <strong class="nombre-animador">{{ presentacion.nombre_elenco_animador }}</strong>
+                <span class="etiqueta etiqueta-animador">Animación</span>
             </p>
             {% endif %}
             <h3>Integrantes</h3>
             {% if presentacion.animadores %}
             <ul class="lista-personas">
                 {% for persona in presentacion.animadores %}
-                <li>{{ nombre_persona(persona) }}</li>
+                <li class="persona">{{ nombre_persona(persona) }}</li>
                 {% endfor %}
             </ul>
             {% else %}
@@ -108,7 +109,7 @@
             {% endif %}
         </section>
 
-        <section class="panel bloque-detalle" aria-labelledby="titulo-premios">
+        <section class="panel bloque-detalle bloque-premios" aria-labelledby="titulo-premios">
             <h2 id="titulo-premios">Premios</h2>
             {% if presentacion.premios %}
             <ul class="lista-premios">
@@ -126,11 +127,11 @@
         </section>
 
         {% if presentacion.colaboraciones %}
-        <section class="panel bloque-detalle" aria-labelledby="titulo-colaboraciones">
+        <section class="panel bloque-detalle bloque-colaboradores" aria-labelledby="titulo-colaboraciones">
             <h2 id="titulo-colaboraciones">Colaboradores</h2>
             <ul class="lista-personas">
                 {% for persona in presentacion.colaboraciones %}
-                <li>
+                <li class="persona">
                     <span>{{ nombre_persona(persona) }}</span>
                     {% if persona.tipo %}<span class="etiqueta">{{ persona.tipo }}</span>{% endif %}
                     {% if persona.comentario %}<span class="texto-suave">— {{ persona.comentario }}</span>{% endif %}
@@ -140,11 +141,11 @@
         </section>
         {% endif %}
 
-        <section class="panel bloque-detalle" aria-labelledby="titulo-video">
+        <section class="panel bloque-detalle bloque-video" aria-labelledby="titulo-video">
             <h2 id="titulo-video">Video</h2>
             {% if presentacion.url_youtube %}
             <p>
-                <a href="{{ presentacion.url_youtube }}" target="_blank" rel="noopener noreferrer">
+                <a class="enlace-video" href="{{ presentacion.url_youtube }}" target="_blank" rel="noopener noreferrer">
                     Ver rutina en YouTube
                 </a>
             </p>

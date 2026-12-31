@@ -1,17 +1,46 @@
+/* ==========================================================================
+   Humor Chile — hoja de estilos única (sin build step ni framework)
+   Paleta sobria con roles visuales:
+   - Elenco de humor / tipo: tono vino (--color-elenco)
+   - Animador(es): tono azul pizarra (--color-animador)
+   - Premios: tono dorado (--color-premio)
+   - Estados: verde (completada) y rojo (no completada)
+   ========================================================================== */
+
 :root {
     --color-fondo: #f6f5f1;
     --color-superficie: #ffffff;
     --color-texto: #1f2328;
     --color-texto-suave: #555b63;
     --color-acento: #7a1f2b;
-    --color-peligro: #a51d1d;
     --color-borde: #d8d5ce;
+
+    --color-elenco: #6d1a26;
+    --color-elenco-fondo: #f7e8ea;
+    --color-elenco-borde: #e2c2c7;
+
+    --color-animador: #1f4468;
+    --color-animador-fondo: #e8eef5;
+    --color-animador-borde: #c5d5e6;
+
+    --color-premio: #5a4310;
+    --color-premio-fondo: #f3e9d2;
+    --color-premio-borde: #e4d3a8;
+
+    --color-exito: #1f5a2f;
+    --color-exito-fondo: #e3f1e6;
+    --color-peligro: #a51d1d;
+    --color-peligro-fondo: #fbeaea;
+
     --ancho-contenedor: 960px;
     --radio: 8px;
     --fuente-base: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --sombra-suave: 0 1px 2px rgba(31, 35, 40, 0.06);
 }
 
-* {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
 }
 
@@ -20,30 +49,73 @@ html {
 }
 
 body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
     margin: 0;
     font-family: var(--fuente-base);
+    font-size: 1rem;
     line-height: 1.6;
     color: var(--color-texto);
     background-color: var(--color-fondo);
 }
 
+/* Enlaces, foco visible y utilidades básicas de accesibilidad */
+
 a {
     color: var(--color-acento);
+    text-underline-offset: 0.15em;
 }
 
 a:hover {
     text-decoration-thickness: 2px;
 }
 
-a:focus-visible {
+a:focus-visible,
+main:focus-visible {
     outline: 3px solid var(--color-acento);
     outline-offset: 2px;
     border-radius: 2px;
 }
 
+.salto-contenido {
+    position: absolute;
+    top: -100px;
+    left: 0.75rem;
+    z-index: 100;
+    padding: 0.5rem 0.9rem;
+    border-radius: 0 0 var(--radio) var(--radio);
+    background-color: var(--color-acento);
+    color: #ffffff;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.salto-contenido:focus {
+    top: 0;
+}
+
+.texto-suave {
+    color: var(--color-texto-suave);
+}
+
+/* Estructura: cabecera, contenido y pie */
+
 .contenedor {
     width: min(100% - 2rem, var(--ancho-contenedor));
     margin-inline: auto;
+}
+
+.aviso-arranque-frio {
+    border-bottom: 1px solid var(--color-premio-borde);
+    background-color: var(--color-premio-fondo);
+    color: var(--color-premio);
+    font-size: 0.9rem;
+}
+
+.aviso-arranque-frio p {
+    margin: 0;
+    padding-block: 0.5rem;
 }
 
 .cabecera {
@@ -67,12 +139,26 @@ a:focus-visible {
     text-decoration: none;
 }
 
+.marca:hover {
+    color: var(--color-acento);
+}
+
 .cabecera nav a {
     font-weight: 600;
 }
 
+.cabecera nav a[aria-current="page"] {
+    color: var(--color-texto);
+    text-decoration: none;
+}
+
 .contenido {
+    flex: 1;
     padding-block: 2rem;
+}
+
+.contenido h1 {
+    line-height: 1.25;
 }
 
 .panel {
@@ -80,6 +166,7 @@ a:focus-visible {
     border: 1px solid var(--color-borde);
     border-radius: var(--radio);
     padding: 1.5rem;
+    box-shadow: var(--sombra-suave);
 }
 
 .panel h1 {
@@ -87,9 +174,77 @@ a:focus-visible {
     line-height: 1.25;
 }
 
-.contenido h1 {
-    line-height: 1.25;
+.pie {
+    border-top: 1px solid var(--color-borde);
+    padding-block: 1rem;
+    background-color: var(--color-superficie);
+    color: var(--color-texto-suave);
+    font-size: 0.9rem;
 }
+
+/* Etiquetas de rol (comparten forma, cambian de color según el rol) */
+
+.etiqueta {
+    display: inline-block;
+    padding: 0.1rem 0.5rem;
+    border: 1px solid var(--color-borde);
+    border-radius: 999px;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1.45;
+    white-space: nowrap;
+}
+
+.etiqueta-elenco {
+    border-color: var(--color-elenco-borde);
+    background-color: var(--color-elenco-fondo);
+    color: var(--color-elenco);
+}
+
+.etiqueta-animador {
+    border-color: var(--color-animador-borde);
+    background-color: var(--color-animador-fondo);
+    color: var(--color-animador);
+}
+
+.etiqueta-premio {
+    display: inline-block;
+    padding: 0.1rem 0.55rem;
+    border: 1px solid var(--color-premio-borde);
+    border-radius: 999px;
+    background-color: var(--color-premio-fondo);
+    color: var(--color-premio);
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.etiqueta-estado {
+    display: inline-block;
+    padding: 0.1rem 0.55rem;
+    border-radius: 999px;
+    background-color: var(--color-exito-fondo);
+    color: var(--color-exito);
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.estado-no-completada {
+    display: inline-block;
+    padding: 0.1rem 0.55rem;
+    border-radius: 999px;
+    background-color: var(--color-peligro-fondo);
+    color: var(--color-peligro);
+    font-size: 0.85rem;
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+/* Portada: listado de ediciones */
 
 .lista-ediciones {
     display: grid;
@@ -105,6 +260,7 @@ a:focus-visible {
     border: 1px solid var(--color-borde);
     border-radius: var(--radio);
     padding: 1.25rem 1.5rem;
+    box-shadow: var(--sombra-suave);
 }
 
 .tarjeta-titulo {
@@ -131,18 +287,6 @@ a:focus-visible {
     color: var(--color-texto-suave);
 }
 
-.etiqueta {
-    display: inline-block;
-    padding: 0.1rem 0.5rem;
-    border: 1px solid var(--color-borde);
-    border-radius: 999px;
-    background-color: var(--color-fondo);
-    color: var(--color-texto);
-    font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-}
-
 .tarjeta-accion {
     margin: 0.85rem 0 0;
     font-weight: 600;
@@ -157,6 +301,8 @@ a:focus-visible {
     color: var(--color-texto-suave);
 }
 
+/* Migas de pan y cabecera de edición */
+
 .migas {
     display: flex;
     flex-wrap: wrap;
@@ -164,6 +310,11 @@ a:focus-visible {
     margin-bottom: 1rem;
     color: var(--color-texto-suave);
     font-size: 0.9rem;
+}
+
+.migas [aria-current="page"] {
+    color: var(--color-texto);
+    font-weight: 600;
 }
 
 .cabecera-edicion {
@@ -177,6 +328,8 @@ a:focus-visible {
 .cabecera-edicion p {
     margin: 0.35rem 0;
 }
+
+/* Listado de presentaciones de una edición */
 
 .titulo-seccion {
     display: flex;
@@ -208,8 +361,10 @@ a:focus-visible {
 .tarjeta-presentacion {
     background-color: var(--color-superficie);
     border: 1px solid var(--color-borde);
+    border-left: 4px solid var(--color-elenco-borde);
     border-radius: var(--radio);
     padding: 1.1rem 1.25rem;
+    box-shadow: var(--sombra-suave);
 }
 
 .presentacion-cabecera {
@@ -223,12 +378,6 @@ a:focus-visible {
 .presentacion-fecha {
     margin: 0;
     font-size: 1.05rem;
-}
-
-.estado-no-completada {
-    color: var(--color-peligro);
-    font-size: 0.9rem;
-    font-weight: 700;
 }
 
 .presentacion-elenco {
@@ -257,16 +406,6 @@ a:focus-visible {
     margin: 0.6rem 0;
 }
 
-.etiqueta-premio {
-    display: inline-block;
-    padding: 0.1rem 0.55rem;
-    border-radius: 999px;
-    background-color: #f3e9d2;
-    color: #5a4310;
-    font-size: 0.85rem;
-    font-weight: 600;
-}
-
 .sin-premios {
     color: var(--color-texto-suave);
     font-size: 0.9rem;
@@ -279,6 +418,12 @@ a:focus-visible {
     margin-top: 1.75rem;
 }
 
+/* Detalle de presentación */
+
+.cabecera-presentacion {
+    border-top: 4px solid var(--color-acento);
+}
+
 .cabecera-presentacion h1 {
     margin: 0.5rem 0;
 }
@@ -289,16 +434,6 @@ a:focus-visible {
     align-items: center;
     gap: 0.5rem;
     margin: 0.5rem 0 0;
-}
-
-.etiqueta-estado {
-    display: inline-block;
-    padding: 0.1rem 0.55rem;
-    border-radius: 999px;
-    background-color: #e3f1e6;
-    color: #1f5a2f;
-    font-size: 0.85rem;
-    font-weight: 600;
 }
 
 .datos-presentacion {
@@ -336,6 +471,30 @@ a:focus-visible {
     margin-top: 1rem;
 }
 
+.bloque-detalle {
+    border-top-width: 3px;
+}
+
+.bloque-elenco-humor {
+    border-top-color: var(--color-elenco);
+}
+
+.bloque-animadores {
+    border-top-color: var(--color-animador);
+}
+
+.bloque-premios {
+    border-top-color: var(--color-premio);
+}
+
+.bloque-colaboradores {
+    border-top-color: var(--color-borde);
+}
+
+.bloque-video {
+    border-top-color: var(--color-acento);
+}
+
 .bloque-detalle h2 {
     margin-top: 0;
     font-size: 1.15rem;
@@ -357,13 +516,38 @@ a:focus-visible {
     margin: 0.25rem 0;
 }
 
+.nombre-elenco {
+    color: var(--color-elenco);
+}
+
+.nombre-animador {
+    color: var(--color-animador);
+}
+
 .lista-personas {
     margin: 0;
-    padding-left: 1.15rem;
+    padding: 0;
+    list-style: none;
 }
 
 .lista-personas li {
-    margin: 0.25rem 0;
+    margin: 0.3rem 0;
+}
+
+.persona {
+    position: relative;
+    padding-left: 1rem;
+}
+
+.persona::before {
+    content: "";
+    position: absolute;
+    top: 0.62em;
+    left: 0.1rem;
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background-color: var(--color-texto-suave);
 }
 
 .lista-premios {
@@ -374,6 +558,12 @@ a:focus-visible {
     padding: 0;
     list-style: none;
 }
+
+.enlace-video {
+    font-weight: 600;
+}
+
+/* Página de error */
 
 .estado-error {
     max-width: 640px;
@@ -391,23 +581,40 @@ a:focus-visible {
     letter-spacing: 0.08em;
 }
 
-.texto-suave {
-    color: var(--color-texto-suave);
-}
+/* Adaptación a pantallas pequeñas */
 
-.pie {
-    border-top: 1px solid var(--color-borde);
-    padding-block: 1rem;
-    color: var(--color-texto-suave);
-    font-size: 0.9rem;
-}
-
-@media (max-width: 600px) {
+@media (max-width: 640px) {
     .contenido {
         padding-block: 1.25rem;
     }
 
     .panel {
         padding: 1rem;
+    }
+
+    .cabecera-contenido {
+        padding-block: 0.75rem;
+    }
+
+    .contenido h1 {
+        font-size: 1.6rem;
+    }
+
+    .titulo-seccion {
+        font-size: 1.15rem;
+    }
+
+    .tarjeta-edicion,
+    .tarjeta-presentacion {
+        padding: 1rem;
+    }
+
+    .datos-presentacion,
+    .bloques-presentacion {
+        grid-template-columns: 1fr;
+    }
+
+    .presentacion-elenco {
+        font-size: 1.05rem;
     }
 }

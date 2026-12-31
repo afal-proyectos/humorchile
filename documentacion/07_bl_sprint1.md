@@ -118,12 +118,12 @@
 
 **Criterios de aceptación:**
 
-- [ ] Existe una hoja de estilos CSS estática versionada (sin build step ni framework de JavaScript) con tipografía legible, espaciado, jerarquía visual, enlaces claros y diseño adaptable a pantallas pequeñas.
-- [ ] La plantilla base define encabezado, navegación, contenido y pie; todas las páginas la reutilizan.
-- [ ] Se distinguen visualmente el **elenco de humor** (y su tipo), las **personas/integrantes**, el **elenco animador** y los **premios** mediante etiquetas, secciones o estilos consistentes.
-- [ ] El HTML es semántico y accesible de forma básica: `lang="es"`, títulos jerárquicos, contraste legible y foco visible en enlaces/controles.
-- [ ] No se usan imágenes ni videos propios; el estilo es sobrio y coincide con `BRIEF.md`.
-- [ ] JavaScript se mantiene al mínimo o no se usa si no es necesario.
+- [ok] Existe una hoja de estilos CSS estática versionada (sin build step ni framework de JavaScript) con tipografía legible, espaciado, jerarquía visual, enlaces claros y diseño adaptable a pantallas pequeñas.
+- [ok] La plantilla base define encabezado, navegación, contenido y pie; todas las páginas la reutilizan.
+- [ok] Se distinguen visualmente el **elenco de humor** (y su tipo), las **personas/integrantes**, el **elenco animador** y los **premios** mediante etiquetas, secciones o estilos consistentes.
+- [ok] El HTML es semántico y accesible de forma básica: `lang="es"`, títulos jerárquicos, contraste legible y foco visible en enlaces/controles.
+- [ok] No se usan imágenes ni videos propios; el estilo es sobrio y coincide con `BRIEF.md`.
+- [ok] JavaScript se mantiene al mínimo o no se usa si no es necesario.
 
 ### HU07 — Manejar errores, estados vacíos y aviso de arranque en frío
 
@@ -131,11 +131,11 @@
 
 **Criterios de aceptación:**
 
-- [ ] Existe una página 404 amigable dentro del diseño del sitio para rutas o IDs inexistentes; los errores inesperados no muestran trazas ni detalles internos al visitante.
-- [ ] Todas las vistas muestran mensajes o fallbacks para datos opcionales ausentes (sin premios, sin URL, sin observación, sin presentaciones).
-- [ ] Todas las páginas incluyen un aviso visible sobre el hosting gratuito y su posible demora de ~40 s al despertar (D-23), sin bloquear el contenido.
-- [ ] Las plantillas usan el autoescape de Jinja2 y no insertan HTML o JavaScript sin escapar desde datos de la base.
-- [ ] Los logs del servidor no imprimen credenciales ni cadenas de conexión.
+- [ok] Existe una página 404 amigable dentro del diseño del sitio para rutas o IDs inexistentes; los errores inesperados no muestran trazas ni detalles internos al visitante.
+- [ok] Todas las vistas muestran mensajes o fallbacks para datos opcionales ausentes (sin premios, sin URL, sin observación, sin presentaciones).
+- [ok] Todas las páginas incluyen un aviso visible sobre el hosting gratuito y su posible demora de ~40 s al despertar (D-23), sin bloquear el contenido.
+- [ok] Las plantillas usan el autoescape de Jinja2 y no insertan HTML o JavaScript sin escapar desde datos de la base.
+- [ok] Los logs del servidor no imprimen credenciales ni cadenas de conexión.
 
 ### HU08 — Escribir pruebas mínimas y verificar la app con datos reales
 
@@ -212,6 +212,8 @@
 | 31-12-2026 | DS-21 | Portada de ediciones (HU03): `/` obtiene las ediciones con `listar_ediciones()` (ordenadas por número de edición descendente), muestra número/año, código, rango de fechas y total de presentaciones, con enlace a `/ediciones/<id_edicion_festival>`; incluye estado vacío cuando no hay ediciones. Las fechas se formatean en español en `app/src/formato.py` sin depender del locale del sistema. | Portada alimentada desde la base, sin datos hardcodeados y con formato de fechas portable entre Windows y Linux. | HU03 |
 | 31-12-2026 | DS-22 | Listado de presentaciones por edición (HU04): ruta `/ediciones/<id_edicion_festival>` con `obtener_edicion()` y `listar_presentaciones_por_edicion()`; muestra datos de la edición, presentaciones ordenadas por fecha con enlace a `/presentaciones/<id_presentacion>`, tipo de elenco, resumen de premios (`Sin premios` si no hay) y aviso `No completada`; edición inexistente devuelve 404 con plantilla amigable `404.html`; edición sin presentaciones muestra estado vacío. `etiqueta_edicion()` unifica el título de edición entre portada y listado. | Navegación completa portada → edición, con trazabilidad de datos reales y manejo explícito de ausencias. | HU04 |
 | 31-12-2026 | DS-23 | Detalle de presentación (HU05): ruta `/presentaciones/<id_presentacion>` con ID recibido como texto, validado como entero positivo de 32 bits y resuelto con `obtener_presentacion()`; ID inválido o inexistente devuelve 404 con `404.html`. La ficha muestra festival/edición, fecha, duración, tipo de registro, participación de animador, estado, observación, elenco de humor e integrantes, animador(es) e integrantes, premios (`Sin premios` si no hay), colaboradores solo si existen y enlace de YouTube solo si hay URL (con `rel="noopener noreferrer"`); los datos opcionales ausentes usan textos de reemplazo claros. `nombre_persona()` y `formatear_duracion()` se agregan a `app/src/formato.py`. | Ficha completa con datos reales, manejo explícito de nulos y retorno seguro a edición y portada. | HU05 |
+| 31-12-2026 | DS-24 | Estilos y roles visuales (HU06): hoja única `app/src/static/css/estilos.css` sin build step ni JS; paleta sobria con variables CSS y roles diferenciados por color y etiqueta: elenco de humor y su tipo en tono vino (`etiqueta-elenco`, `bloque-elenco-humor`), animador(es) en azul pizarra (`etiqueta-animador`, `bloque-animadores`), premios en dorado (`etiqueta-premio`, `bloque-premios`), integrantes/personas con marcador propio (`persona`), estados completada/no completada en verde/rojo. `base.html` incluye enlace `Saltar al contenido`, `main` enfocable, `aria-current` en la navegación y pie reutilizado por todas las páginas; foco visible y diseño adaptable a pantallas pequeñas (una columna bajo 640 px). Sin imágenes, videos ni JavaScript. | Cumplir criterios de IU y accesibilidad del Hito 1 con estilos consistentes y bajo costo de mantenimiento. | HU06 |
+| 31-12-2026 | DS-25 | Errores, estados vacíos y aviso de arranque en frío (HU07): manejadores globales en `app/src/web.py` para `StarletteHTTPException` (404 y 405 con plantillas amigables; rutas inexistentes ya no devuelven JSON), `ErrorBaseDatos` (503 «Catálogo no disponible temporalmente») y `Exception` (500 «Algo salió mal» con plantilla `error.html`), sin exponer trazas ni detalles internos. Los logs solo registran ruta y tipo de excepción. `base.html` muestra un aviso visible sobre el servidor gratuito y su demora de ~40 s (D-23) en el HTML, sin JavaScript y sin bloquear el contenido. Se mantiene el autoescape de Jinja2 y los textos de reemplazo para datos opcionales ausentes. | Evitar páginas de error crudas o filtraciones y dejar visible la condición del hosting gratuito desde el primer render. | HU07 |
 
 ### 3.2 Base técnica y decisiones heredadas de `BRIEF.md`
 

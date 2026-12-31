@@ -64,7 +64,7 @@ Humor_Chile/
     ├── src/                     ← código fuente de la app
     │   ├── web.py               ← instancia FastAPI, configuración y rutas
     │   ├── db.py                ← consultas de solo lectura a PostgreSQL
-    │   ├── templates/           ← plantillas Jinja2 (base, inicio, edicion, presentacion, 404)
+    │   ├── templates/           ← plantillas Jinja2 (base, inicio, edicion, presentacion, 404, error)
     │   └── static/
     │       └── css/estilos.css  ← hoja de estilos
     └── esquema_db/              ← archivos SQL del proyecto

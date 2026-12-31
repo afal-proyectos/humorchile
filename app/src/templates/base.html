@@ -7,16 +7,24 @@
     <link rel="stylesheet" href="{{ url_for('static', path='/css/estilos.css') }}">
 </head>
 <body>
+    <a class="salto-contenido" href="#contenido">Saltar al contenido principal</a>
+
+    <aside class="aviso-arranque-frio" role="note" aria-label="Aviso sobre el servidor gratuito">
+        <div class="contenedor">
+            <p><strong>Nota:</strong> Esta demo está en un servidor gratuito. Puede tardar unos 40 segundos en despertar si no ha recibido visitas recientes. ¡Gracias por la paciencia!</p>
+        </div>
+    </aside>
+
     <header class="cabecera">
         <div class="contenedor cabecera-contenido">
             <a class="marca" href="/">Humor Chile</a>
             <nav aria-label="Navegación principal">
-                <a href="/">Inicio</a>
+                <a href="/"{% if request.url.path == "/" %} aria-current="page"{% endif %}>Inicio</a>
             </nav>
         </div>
     </header>
 
-    <main class="contenedor contenido">
+    <main id="contenido" class="contenedor contenido" tabindex="-1">
         {% block content %}{% endblock %}
     </main>
 

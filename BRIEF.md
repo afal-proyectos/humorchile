@@ -116,8 +116,8 @@ El proyecto se construye en **entregas funcionales incrementales**, en este orde
 
 **Criterios de aceptación generales:**
 
-- [ ] Un visitante anónimo puede navegar desde la portada/listado de ediciones hasta las presentaciones y al detalle de cada una sin iniciar sesión.
-- [ ] El detalle de presentación muestra fecha, elenco, integrantes, animador(es), premios/participaciones destacadas y enlace(s) a YouTube si existen.
+- [ok] Un visitante anónimo puede navegar desde la portada/listado de ediciones hasta las presentaciones y al detalle de cada una sin iniciar sesión.
+- [ok] El detalle de presentación muestra fecha, elenco, integrantes, animador(es), premios/participaciones destacadas y enlace(s) a YouTube si existen.
 - [ ] Se distinguen visualmente personas, elencos y animadores según el modelo.
 - [ ] La aplicación está desplegada en una URL pública y funciona con datos reales.
 - [ ] La carga inicial muestra un aviso visible o loader amigable sobre el servidor gratuito y su posible demora de ~40 s al despertar (D-23).

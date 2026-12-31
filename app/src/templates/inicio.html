@@ -12,7 +12,7 @@
         {% for edicion in ediciones %}
         <li class="tarjeta-edicion">
             <h2 class="tarjeta-titulo">
-                <a href="/ediciones/{{ edicion.id_edicion_festival }}">{% if edicion.num_edicion_festival %}{{ edicion.num_edicion_festival }}.ª edición{% if anio_edicion(edicion) %} · {{ anio_edicion(edicion) }}{% endif %}{% else %}Edición {{ anio_edicion(edicion) or edicion.id_edicion_festival }}{% endif %}</a>
+                <a href="/ediciones/{{ edicion.id_edicion_festival }}">{{ etiqueta_edicion(edicion) }}</a>
             </h2>
             <p class="tarjeta-meta">
                 <span class="etiqueta">{{ edicion.id_edicion_festival }}</span>

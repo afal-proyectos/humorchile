@@ -93,11 +93,11 @@
 
 **Criterios de aceptación:**
 
-- [ ] La ruta `/ediciones/<id_edicion_festival>` (por ejemplo `/ediciones/FVM2026`) muestra la información de la edición y sus presentaciones ordenadas por fecha.
-- [ ] Para `FVM2026` y `FVM2025` se muestran las 6 presentaciones correspondientes a cada edición.
-- [ ] Cada presentación muestra al menos fecha y elenco de humor, un resumen de premios si existe y un enlace a su detalle.
-- [ ] Un identificador de edición inexistente devuelve 404 con una página amigable; una edición sin presentaciones muestra un estado vacío.
-- [ ] Hay enlaces para volver a la portada y la navegación es consistente.
+- [ok] La ruta `/ediciones/<id_edicion_festival>` (por ejemplo `/ediciones/FVM2026`) muestra la información de la edición y sus presentaciones ordenadas por fecha.
+- [ok] Para `FVM2026` y `FVM2025` se muestran las 6 presentaciones correspondientes a cada edición.
+- [ok] Cada presentación muestra al menos fecha y elenco de humor, un resumen de premios si existe y un enlace a su detalle.
+- [ok] Un identificador de edición inexistente devuelve 404 con una página amigable; una edición sin presentaciones muestra un estado vacío.
+- [ok] Hay enlaces para volver a la portada y la navegación es consistente.
 
 ### HU05 — Implementar el detalle de la presentación
 
@@ -105,12 +105,12 @@
 
 **Criterios de aceptación:**
 
-- [ ] La ruta `/presentaciones/<id_presentacion>` muestra festival/edición, fecha, elenco de humor, integrantes, animador(es) e integrantes, premios obtenidos (o `Sin premios`), observación/estado cuando corresponda y enlace de YouTube si existe.
-- [ ] Las 12 presentaciones cargadas son accesibles y muestran sus datos reales; George Harris se muestra sin premios; Pam Pam solo con Gaviota de Plata; Asskha Sumathra y George Harris reflejan `completada = false` y la observación disponible.
-- [ ] Si existe participación de animadores o colaboradores registrados, se muestra en el detalle; si no existen, no se inventan datos.
-- [ ] Los datos opcionales ausentes se muestran con un texto de reemplazo claro (`Sin premios`, `Enlace no disponible`, etc.), sin `None` ni `NULL` visibles.
-- [ ] Los enlaces externos se abren de forma segura (`rel="noopener noreferrer"`) y el enlace de YouTube solo se renderiza si `url_youtube` tiene valor.
-- [ ] Un ID inexistente devuelve 404 amigable y hay enlaces para volver a la edición y a la portada.
+- [ok] La ruta `/presentaciones/<id_presentacion>` muestra festival/edición, fecha, elenco de humor, integrantes, animador(es) e integrantes, premios obtenidos (o `Sin premios`), observación/estado cuando corresponda y enlace de YouTube si existe.
+- [ok] Las 12 presentaciones cargadas son accesibles y muestran sus datos reales; George Harris se muestra sin premios; Pam Pam solo con Gaviota de Plata; Asskha Sumathra y George Harris reflejan `completada = false` y la observación disponible.
+- [ok] Si existe participación de animadores o colaboradores registrados, se muestra en el detalle; si no existen, no se inventan datos.
+- [ok] Los datos opcionales ausentes se muestran con un texto de reemplazo claro (`Sin premios`, `Enlace no disponible`, etc.), sin `None` ni `NULL` visibles.
+- [ok] Los enlaces externos se abren de forma segura (`rel="noopener noreferrer"`) y el enlace de YouTube solo se renderiza si `url_youtube` tiene valor.
+- [ok] Un ID inexistente devuelve 404 amigable y hay enlaces para volver a la edición y a la portada.
 
 ### HU06 — Aplicar estilos CSS y distinción visual de roles
 
@@ -210,6 +210,8 @@
 | 31-12-2026 | DS-19 | Estructura mínima de la app (HU01): `app/main.py` es el iniciador; `app/src/web.py` define la instancia FastAPI, la configuración y las rutas; plantillas Jinja2 en `app/src/templates/` y estáticos en `app/src/static/`; pruebas en `app/tests/`. Arranque local con `uvicorn app.main:app --reload` (recomendado) o `python app/main.py` (alternativa). Dependencias separadas en `requirements.txt` (ejecución) y `requirements-dev.txt` (desarrollo y pruebas). | Ubicación acordada para plantillas y estáticos, arranque local reproducible y dependencias reales separadas; sin capas ni abstracciones adicionales. | HU01 |
 | 31-12-2026 | DS-20 | Capa de consulta de solo lectura (HU02): `psycopg` v3 sin ORM en `app/src/db.py`; conexión con `DATABASE_URL` desde `.env`, `connect_timeout=10`, transacciones en modo solo lectura (`read_only = True`) y cierre garantizado de la conexión; consultas parametrizadas; funciones `listar_ediciones()`, `obtener_edicion()`, `listar_presentaciones_por_edicion()` y `obtener_presentacion()`; los errores se convierten en `ErrorBaseDatos` con mensaje seguro y los logs solo registran tipo y `sqlstate`, nunca la cadena de conexión ni el error original. | Cliente más simple posible, lectura garantizada por sesión y sin exposición de credenciales o trazas al visitante. | HU02 |
 | 31-12-2026 | DS-21 | Portada de ediciones (HU03): `/` obtiene las ediciones con `listar_ediciones()` (ordenadas por número de edición descendente), muestra número/año, código, rango de fechas y total de presentaciones, con enlace a `/ediciones/<id_edicion_festival>`; incluye estado vacío cuando no hay ediciones. Las fechas se formatean en español en `app/src/formato.py` sin depender del locale del sistema. | Portada alimentada desde la base, sin datos hardcodeados y con formato de fechas portable entre Windows y Linux. | HU03 |
+| 31-12-2026 | DS-22 | Listado de presentaciones por edición (HU04): ruta `/ediciones/<id_edicion_festival>` con `obtener_edicion()` y `listar_presentaciones_por_edicion()`; muestra datos de la edición, presentaciones ordenadas por fecha con enlace a `/presentaciones/<id_presentacion>`, tipo de elenco, resumen de premios (`Sin premios` si no hay) y aviso `No completada`; edición inexistente devuelve 404 con plantilla amigable `404.html`; edición sin presentaciones muestra estado vacío. `etiqueta_edicion()` unifica el título de edición entre portada y listado. | Navegación completa portada → edición, con trazabilidad de datos reales y manejo explícito de ausencias. | HU04 |
+| 31-12-2026 | DS-23 | Detalle de presentación (HU05): ruta `/presentaciones/<id_presentacion>` con ID recibido como texto, validado como entero positivo de 32 bits y resuelto con `obtener_presentacion()`; ID inválido o inexistente devuelve 404 con `404.html`. La ficha muestra festival/edición, fecha, duración, tipo de registro, participación de animador, estado, observación, elenco de humor e integrantes, animador(es) e integrantes, premios (`Sin premios` si no hay), colaboradores solo si existen y enlace de YouTube solo si hay URL (con `rel="noopener noreferrer"`); los datos opcionales ausentes usan textos de reemplazo claros. `nombre_persona()` y `formatear_duracion()` se agregan a `app/src/formato.py`. | Ficha completa con datos reales, manejo explícito de nulos y retorno seguro a edición y portada. | HU05 |
 
 ### 3.2 Base técnica y decisiones heredadas de `BRIEF.md`
 

@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}{{ etiqueta_edicion(edicion) }} — Humor Chile{% endblock %}
+
+{% block content %}
+<nav class="migas" aria-label="Ruta de navegación">
+    <a href="/">Inicio</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{{ edicion.id_edicion_festival }}</span>
+</nav>
+
+<section class="panel cabecera-edicion" aria-labelledby="titulo-edicion">
+    <p class="etiqueta">{{ edicion.id_edicion_festival }}</p>
+    <h1 id="titulo-edicion">{{ etiqueta_edicion(edicion) }}</h1>
+    {% if edicion.nombre_festival %}
+    <p>{{ edicion.nombre_festival }}</p>
+    {% endif %}
+    <p class="texto-suave">
+        {{ formatear_rango_fechas(edicion.dia_inicio, edicion.dia_termino) }}
+    </p>
+    {% if edicion.observacion_e_f %}
+    <p class="texto-suave">{{ edicion.observacion_e_f }}</p>
+    {% endif %}
+</section>
+
+<section aria-labelledby="titulo-presentaciones">
+    <h2 id="titulo-presentaciones" class="titulo-seccion">
+        Presentaciones de humor
+        {% if presentaciones %}
+        <span class="contador">{{ presentaciones|length }}</span>
+        {% endif %}
+    </h2>
+
+    {% if presentaciones %}
+    <ul class="lista-presentaciones">
+        {% for presentacion in presentaciones %}
+        <li class="tarjeta-presentacion">
+            <div class="presentacion-cabecera">
+                <h3 class="presentacion-fecha">
+                    {{ formatear_fecha(presentacion.fecha_presentacion) or "Fecha no disponible" }}
+                </h3>
+                {% if presentacion.completada is false %}
+                <span class="estado-no-completada">No completada</span>
+                {% endif %}
+            </div>
+            <p class="presentacion-elenco">
+                <a href="/presentaciones/{{ presentacion.id_presentacion }}">
+                    {{ presentacion.nombre_elenco_humor or "Elenco sin nombre registrado" }}
+                </a>
+                {% if presentacion.tipo_elenco_humor %}
+                <span class="etiqueta">{{ presentacion.tipo_elenco_humor }}</span>
+                {% endif %}
+            </p>
+            <p class="presentacion-premios">
+                {% if presentacion.premios %}
+                    {% for premio in presentacion.premios %}
+                    <span class="etiqueta-premio">
+                        {{ premio.nombre_galardon }}{% if premio.cantidad_galardon > 1 %} ×{{ premio.cantidad_galardon }}{% endif %}
+                    </span>
+                    {% endfor %}
+                {% else %}
+                    <span class="sin-premios">Sin premios</span>
+                {% endif %}
+            </p>
+            <p class="tarjeta-accion">
+                <a href="/presentaciones/{{ presentacion.id_presentacion }}">Ver detalle</a>
+            </p>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p class="estado-vacio">
+        Esta edición todavía no tiene presentaciones registradas.
+    </p>
+    {% endif %}
+</section>
+
+<p class="volver">
+    <a href="/">← Volver a la portada</a>
+</p>
+{% endblock %}

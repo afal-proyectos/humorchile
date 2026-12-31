@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}{{ titulo }} — Humor Chile{% endblock %}
+
+{% block content %}
+<section class="panel estado-error" aria-labelledby="titulo-error">
+    <p class="codigo-error">404</p>
+    <h1 id="titulo-error">No encontramos lo que buscabas</h1>
+    <p class="texto-suave">{{ mensaje }}</p>
+    <p><a href="/">Volver a la portada</a></p>
+</section>
+{% endblock %}

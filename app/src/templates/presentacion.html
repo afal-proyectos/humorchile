@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+
+{% block title %}{{ presentacion.nombre_elenco_humor or "Presentación" }} — Humor Chile{% endblock %}
+
+{% block content %}
+<nav class="migas" aria-label="Ruta de navegación">
+    <a href="/">Inicio</a>
+    <span aria-hidden="true">/</span>
+    <a href="/ediciones/{{ presentacion.id_edicion_festival }}">{{ presentacion.id_edicion_festival }}</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{{ presentacion.nombre_elenco_humor or "Presentación" }}</span>
+</nav>
+
+<article class="detalle-presentacion">
+    <header class="panel cabecera-presentacion">
+        <p class="etiqueta">{{ presentacion.id_edicion_festival }}</p>
+        <h1>{{ presentacion.nombre_elenco_humor or "Elenco sin nombre registrado" }}</h1>
+        <p class="estado-presentacion">
+            {% if presentacion.tipo_elenco_humor %}
+            <span class="etiqueta">{{ presentacion.tipo_elenco_humor }}</span>
+            {% endif %}
+            {% if presentacion.completada is false %}
+            <span class="estado-no-completada">No completada</span>
+            {% elif presentacion.completada is true %}
+            <span class="etiqueta-estado">Completada</span>
+            {% else %}
+            <span class="texto-suave">Estado no disponible</span>
+            {% endif %}
+        </p>
+
+        <dl class="datos-presentacion">
+            <div>
+                <dt>Festival</dt>
+                <dd>{{ presentacion.nombre_festival or "Festival no disponible" }}</dd>
+            </div>
+            <div>
+                <dt>Edición</dt>
+                <dd>
+                    <a href="/ediciones/{{ presentacion.id_edicion_festival }}">
+                        {{ etiqueta_edicion(presentacion) }}
+                    </a>
+                </dd>
+            </div>
+            <div>
+                <dt>Fecha</dt>
+                <dd>{{ formatear_fecha(presentacion.fecha_presentacion) or "Fecha no disponible" }}</dd>
+            </div>
+            <div>
+                <dt>Duración</dt>
+                <dd>{{ formatear_duracion(presentacion.duracion) }}</dd>
+            </div>
+            <div>
+                <dt>Tipo de registro</dt>
+                <dd>{{ presentacion.videoregistro or "Sin dato" }}</dd>
+            </div>
+            <div>
+                <dt>Participación de animador</dt>
+                <dd>
+                    {% if presentacion.participacion_animador is true %}Sí
+                    {% elif presentacion.participacion_animador is false %}No
+                    {% else %}Sin dato{% endif %}
+                </dd>
+            </div>
+            <div class="dato-completo">
+                <dt>Observación</dt>
+                <dd>{{ presentacion.observacion or "Sin observación registrada" }}</dd>
+            </div>
+        </dl>
+    </header>
+
+    <div class="bloques-presentacion">
+        <section class="panel bloque-detalle" aria-labelledby="titulo-elenco-humor">
+            <h2 id="titulo-elenco-humor">Elenco de humor</h2>
+            <p class="bloque-principal">
+                <strong>{{ presentacion.nombre_elenco_humor or "Elenco sin nombre registrado" }}</strong>
+                {% if presentacion.tipo_elenco_humor %}
+                <span class="etiqueta">{{ presentacion.tipo_elenco_humor }}</span>
+                {% endif %}
+            </p>
+            <h3>Integrantes</h3>
+            {% if presentacion.integrantes_humor %}
+            <ul class="lista-personas">
+                {% for persona in presentacion.integrantes_humor %}
+                <li>{{ nombre_persona(persona) }}</li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p class="texto-suave">Sin integrantes registrados.</p>
+            {% endif %}
+        </section>
+
+        <section class="panel bloque-detalle" aria-labelledby="titulo-animadores">
+            <h2 id="titulo-animadores">Animador(es)</h2>
+            {% if presentacion.nombre_elenco_animador %}
+            <p class="bloque-principal">
+                <strong>{{ presentacion.nombre_elenco_animador }}</strong>
+            </p>
+            {% endif %}
+            <h3>Integrantes</h3>
+            {% if presentacion.animadores %}
+            <ul class="lista-personas">
+                {% for persona in presentacion.animadores %}
+                <li>{{ nombre_persona(persona) }}</li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p class="texto-suave">Sin animadores registrados.</p>
+            {% endif %}
+        </section>
+
+        <section class="panel bloque-detalle" aria-labelledby="titulo-premios">
+            <h2 id="titulo-premios">Premios</h2>
+            {% if presentacion.premios %}
+            <ul class="lista-premios">
+                {% for premio in presentacion.premios %}
+                <li>
+                    <span class="etiqueta-premio">
+                        {{ premio.nombre_galardon }}{% if premio.cantidad_galardon > 1 %} ×{{ premio.cantidad_galardon }}{% endif %}
+                    </span>
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p class="sin-premios">Sin premios</p>
+            {% endif %}
+        </section>
+
+        {% if presentacion.colaboraciones %}
+        <section class="panel bloque-detalle" aria-labelledby="titulo-colaboraciones">
+            <h2 id="titulo-colaboraciones">Colaboradores</h2>
+            <ul class="lista-personas">
+                {% for persona in presentacion.colaboraciones %}
+                <li>
+                    <span>{{ nombre_persona(persona) }}</span>
+                    {% if persona.tipo %}<span class="etiqueta">{{ persona.tipo }}</span>{% endif %}
+                    {% if persona.comentario %}<span class="texto-suave">— {{ persona.comentario }}</span>{% endif %}
+                </li>
+                {% endfor %}
+            </ul>
+        </section>
+        {% endif %}
+
+        <section class="panel bloque-detalle" aria-labelledby="titulo-video">
+            <h2 id="titulo-video">Video</h2>
+            {% if presentacion.url_youtube %}
+            <p>
+                <a href="{{ presentacion.url_youtube }}" target="_blank" rel="noopener noreferrer">
+                    Ver rutina en YouTube
+                </a>
+            </p>
+            {% else %}
+            <p class="texto-suave">Enlace no disponible</p>
+            {% endif %}
+        </section>
+    </div>
+</article>
+
+<nav class="volver" aria-label="Enlaces de retorno">
+    <a href="/ediciones/{{ presentacion.id_edicion_festival }}">← Volver a la edición {{ presentacion.id_edicion_festival }}</a>
+    <span aria-hidden="true">·</span>
+    <a href="/">Volver a la portada</a>
+</nav>
+{% endblock %}

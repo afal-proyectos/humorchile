@@ -1,6 +1,6 @@
 """Formateo de fechas y textos en español sin depender del locale del sistema."""
 
-from datetime import date
+from datetime import date, timedelta
 from typing import Any
 
 MESES = (
@@ -50,3 +50,41 @@ def anio_edicion(edicion: dict[str, Any]) -> str:
     if len(digitos) >= 4:
         return digitos[-4:]
     return ""
+
+
+def etiqueta_edicion(edicion: dict[str, Any]) -> str:
+    """Devuelve un título corto de la edición, p. ej. '65.ª edición · 2026'."""
+    anio = anio_edicion(edicion)
+    numero = edicion.get("num_edicion_festival")
+    if numero:
+        return f"{numero}.ª edición · {anio}" if anio else f"{numero}.ª edición"
+    id_edicion = edicion.get("id_edicion_festival") or ""
+    if anio:
+        return f"Edición {anio}"
+    return f"Edición {id_edicion}".strip()
+
+
+def nombre_persona(persona: dict[str, Any]) -> str:
+    """Devuelve el nombre artístico o, si falta, el nombre real de una persona."""
+    artistico = str(persona.get("nombre_artistico") or "").strip()
+    if artistico:
+        return artistico
+    partes = [
+        str(persona.get(campo) or "").strip()
+        for campo in ("nombre_real", "apellido_real")
+    ]
+    nombre = " ".join(parte for parte in partes if parte)
+    return nombre or "Nombre no disponible"
+
+
+def formatear_duracion(duracion: timedelta | None) -> str:
+    """Formatea una duración como '1 h 32 min' o '50 min'."""
+    if duracion is None:
+        return "Duración no disponible"
+    total_minutos = int(duracion.total_seconds() // 60)
+    horas, minutos = divmod(total_minutos, 60)
+    if horas and minutos:
+        return f"{horas} h {minutos} min"
+    if horas:
+        return f"{horas} h"
+    return f"{minutos} min"

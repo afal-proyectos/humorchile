@@ -6,8 +6,8 @@
 | **Hito asociado** | Hito 1 — Catálogo de solo lectura (MVP) |
 | **Sprint** | Sprint 1 |
 | **Rama de trabajo** | `primer entregable` |
-| **Estado** | Planificado |
-| **Fecha de inicio** | — |
+| **Estado** | En progreso |
+| **Fecha de inicio** | 31-12-2026 |
 | **Fecha de cierre** | — |
 | **Documento base** | `BRIEF.md` |
 
@@ -55,12 +55,12 @@
 
 **Criterios de aceptación:**
 
-- [ ] La app vive en `app/` respetando D-09 (`app/main.py` como iniciador, `app/src/` para código fuente, plantillas y estáticos en la ubicación acordada y documentada); no se agregan capas o abstracciones sin un caso de uso concreto.
-- [ ] `requirements.txt` incluye solo las dependencias reales usadas por la app (FastAPI, Uvicorn, Jinja2, cliente PostgreSQL, `python-dotenv` u otras necesarias) y no requiere Node ni build step (D-22).
-- [ ] La aplicación arranca localmente con un comando documentado y responde en una ruta inicial sin errores.
-- [ ] La configuración se lee de variables de entorno: `.env` local con `DATABASE_URL` y `.env.example` actualizado sin valores reales; `.env` sigue ignorado por Git.
-- [ ] El `README.md` explica cómo crear el entorno, instalar dependencias y ejecutar la app localmente.
-- [ ] No se agregan usuarios, autenticación ni calificaciones.
+- [ok] La app vive en `app/` respetando D-09 (`app/main.py` como iniciador, `app/src/` para código fuente, plantillas y estáticos en la ubicación acordada y documentada); no se agregan capas o abstracciones sin un caso de uso concreto.
+- [ok] `requirements.txt` incluye solo las dependencias reales usadas por la app (FastAPI, Uvicorn, Jinja2, cliente PostgreSQL, `python-dotenv` u otras necesarias) y no requiere Node ni build step (D-22).
+- [ok] La aplicación arranca localmente con un comando documentado y responde en una ruta inicial sin errores.
+- [ok] La configuración se lee de variables de entorno: `.env` local con `DATABASE_URL` y `.env.example` actualizado sin valores reales; `.env` sigue ignorado por Git.
+- [ok] El `README.md` explica cómo crear el entorno, instalar dependencias y ejecutar la app localmente.
+- [ok] No se agregan usuarios, autenticación ni calificaciones.
 
 ### HU02 — Implementar la capa de consulta de solo lectura a PostgreSQL
 
@@ -207,7 +207,7 @@
 
 | Fecha | Código | Decisión | Motivo / impacto | Historia relacionada |
 |---|---|---|---|---|
-| — | — | Pendiente de registrar durante el sprint. | — | — |
+| 31-12-2026 | DS-19 | Estructura mínima de la app (HU01): `app/main.py` es el iniciador; `app/src/web.py` define la instancia FastAPI, la configuración y las rutas; plantillas Jinja2 en `app/src/templates/` y estáticos en `app/src/static/`; pruebas en `app/tests/`. Arranque local con `uvicorn app.main:app --reload` (recomendado) o `python app/main.py` (alternativa). Dependencias separadas en `requirements.txt` (ejecución) y `requirements-dev.txt` (desarrollo y pruebas). | Ubicación acordada para plantillas y estáticos, arranque local reproducible y dependencias reales separadas; sin capas ni abstracciones adicionales. | HU01 |
 
 ### 3.2 Base técnica y decisiones heredadas de `BRIEF.md`
 

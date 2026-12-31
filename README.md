@@ -5,34 +5,37 @@ Proyecto web personal y de portafolio sobre las **rutinas de humor** y los **art
 La primera versión será un catálogo público de **solo lectura** (presentaciones, elencos, personas, animadores, premios, ediciones y enlaces a YouTube), sin registro de usuarios ni calificaciones. El desarrollo sigue los hitos y decisiones registrados en [`BRIEF.md`](BRIEF.md).
 
 - **Inicio del desarrollo:** 22-12-2026
-- **Estado:** Sprint 0 en cierre. El esquema mínimo (13 tablas y 4 enums) y los datos de `FVM2026` y `FVM2025` están cargados en Supabase; la app web (`app/main.py`) es aún un esqueleto.
+- **Estado:** Sprint 1 en desarrollo (HU01: estructura mínima y arranque local de la app). El esquema mínimo (13 tablas y 4 enums) y los datos de `FVM2026` y `FVM2025` están cargados en Supabase.
 
-## 1. Alcance actual (Sprint 0)
+## 1. Alcance actual (Sprint 1)
 
-- PostgreSQL en **Supabase (plan Free)**.
-- Esquema SQL versionado en `app/esquema_db/` (4 enums, 13 tablas).
+- App web de **solo lectura** con FastAPI + Jinja2 + CSS (sin JavaScript ni build step), en construcción según el backlog de `documentacion/07_bl_sprint1.md`.
+- Estructura inicial de la app: `app/main.py` como iniciador; código, plantillas y estáticos en `app/src/`.
+- PostgreSQL en **Supabase (plan Free)** con el esquema SQL versionado en `app/esquema_db/` (4 enums, 13 tablas).
 - Datos reales cargados de dos ediciones: `FVM2026` (65.ª edición) y `FVM2025` (64.ª edición): 12 presentaciones, 14 personas, 12 elencos individuales, 1 elenco de animadores y 21 premios.
 - Consultas de verificación con `JOIN` documentadas.
 - Documentación de modelo, fuentes, curaduría y configuración en `documentacion/`.
 
-Quedan fuera del Sprint 0 (y se implementarán en hitos posteriores) las tablas de usuarios, calificaciones, sugerencias, frases célebres, separaciones y multimedia compleja.
+Quedan fuera del Sprint 1 (y se implementarán en hitos posteriores) el registro de usuarios, las calificaciones, los comentarios, los rankings, las sugerencias, las frases célebres, el Festival del Huaso de Olmué y la edición de datos desde la web.
 
 ## 2. Requisitos
 
-| Herramienta | Uso en el Sprint 0 |
+| Herramienta | Uso en el proyecto |
 |---|---|
 | **Git + GitHub** | Control de versiones. |
-| **Python 3.13** (probado con 3.13.13) | Scripts de apoyo y app web (FastAPI/Jinja2 en hitos siguientes). |
+| **Python 3.13** (probado con 3.13.13) | App web (FastAPI/Jinja2) y scripts de apoyo. |
 | **Cuenta y proyecto en Supabase (plan Free)** | Base de datos PostgreSQL y ejecución de SQL. |
 | **Navegador** | Acceso al panel y al **SQL Editor** de Supabase. |
 | **PostgreSQL estándar (opcional)** | Solo para la prueba de reconstrucción desde cero (HU0.10): puede ser un proyecto en Neon o una instalación local de PostgreSQL. |
 
-Para ejecutar el SQL del Sprint 0 en el proyecto principal **no** se necesita instalar `psql` ni la CLI de Supabase: se usa el SQL Editor del panel. Tampoco hay que instalar la app web todavía.
+Para ejecutar el SQL en el proyecto principal **no** se necesita instalar `psql` ni la CLI de Supabase: se usa el SQL Editor del panel.
 
 Dependencias Python declaradas en el repositorio:
 
-- `requirements.txt`: `openpyxl`, `python-dotenv`.
-- `requirements-dev.txt`: herramientas de desarrollo.
+- `requirements.txt` (ejecución de la app): `fastapi`, `uvicorn`, `jinja2`, `psycopg[binary]` (cliente PostgreSQL) y `python-dotenv`.
+- `requirements-dev.txt` (desarrollo y pruebas): `openpyxl`, `pytest` y `httpx`.
+
+La app se renderiza en el servidor con Jinja2 y CSS propio: **no** requiere Node.js ni ningún build step (D-22).
 
 ## 3. Estructura del repositorio
 
@@ -51,13 +54,18 @@ Humor_Chile/
 │   ├── 04_modelo_datos_sprint0.md
 │   ├── 05_fuentes_y_curaduria.md
 │   ├── 06_prueba_reconstruccion.md
+│   ├── 07_bl_sprint1.md         ← backlog, decisiones y criterios del Sprint 1
 │   ├── datos/
 │   │   ├── datos_fuente_humor_chile.xlsx
 │   │   └── datos_por_confirmar.xlsx
 │   └── previos/                 ← referencia histórica; NO se ejecuta
 └── app/
-    ├── main.py                  ← iniciador de la app web (esqueleto)
-    ├── src/                     ← código fuente de la app (hitos siguientes)
+    ├── main.py                  ← iniciador de la app web
+    ├── src/                     ← código fuente de la app
+    │   ├── web.py               ← instancia FastAPI, configuración y rutas
+    │   ├── templates/           ← plantillas Jinja2 (base.html, inicio.html)
+    │   └── static/
+    │       └── css/estilos.css  ← hoja de estilos
     └── esquema_db/              ← archivos SQL del proyecto
         ├── 001_esquema_minimo.sql
         ├── 002_ajuste_enum_genero.sql
@@ -69,11 +77,20 @@ Humor_Chile/
 
 ## 4. Configuración del entorno local
 
-1. Crear y activar el entorno virtual (en Windows PowerShell):
+1. Crear y activar el entorno virtual:
+
+   En Windows PowerShell:
 
    ```powershell
    python -m venv venv
    .\venv\Scripts\Activate.ps1
+   ```
+
+   En Linux o macOS:
+
+   ```bash
+   python3 -m venv venv
+   source venv/bin/activate
    ```
 
 2. Instalar dependencias:
@@ -83,10 +100,18 @@ Humor_Chile/
    pip install -r requirements-dev.txt
    ```
 
-3. Crear el archivo local `.env` a partir de la plantilla:
+3. Crear el archivo local `.env` a partir de la plantilla.
+
+   En Windows PowerShell:
 
    ```powershell
    Copy-Item .env.example .env
+   ```
+
+   En Linux o macOS:
+
+   ```bash
+   cp .env.example .env
    ```
 
 4. Obtener la cadena de conexión en Supabase:
@@ -109,9 +134,29 @@ Humor_Chile/
    Debe imprimir `.env`. El archivo `.env.example` sí se versiona y **nunca** debe contener valores reales.
 
 > **Seguridad:** no subir `.env` a Git ni pegar contraseñas o cadenas de conexión reales en issues, commits, documentación o chats.
-> En el Sprint 0 la app web aún no consume la base de datos; el SQL se ejecuta desde el SQL Editor. La variable `DATABASE_URL` queda preparada para los hitos siguientes.
+> En el Sprint 0 el SQL se ejecuta desde el SQL Editor de Supabase. Desde el Sprint 1 la app web consume la base de datos en modo solo lectura usando `DATABASE_URL`.
 
-## 5. Crear la base de datos desde cero
+## 5. Ejecutar la app web localmente
+
+Con el entorno virtual activado y las dependencias instaladas desde `requirements.txt`, ubicarse en la raíz del repositorio.
+
+Opción recomendada (con recarga automática al guardar cambios):
+
+```powershell
+uvicorn app.main:app --reload
+```
+
+Alternativa usando `app/main.py` como iniciador (sin recarga automática):
+
+```powershell
+python app/main.py
+```
+
+La aplicación queda disponible en <http://127.0.0.1:8000>. La ruta inicial `/` responde con la página de inicio y el CSS se sirve desde `/static/css/estilos.css`.
+
+La configuración se lee de variables de entorno: en local, `python-dotenv` carga el archivo `.env` (creado a partir de `.env.example`). La app no requiere Node.js ni ningún build step.
+
+## 6. Crear la base de datos desde cero
 
 El esquema y los datos del Sprint 0 se reconstruyen ejecutando **solo** los archivos de `app/esquema_db/`, en orden ascendente. El esquema usa **PostgreSQL estándar** (enums, `GENERATED ALWAYS AS IDENTITY`, `interval`, `CHECK`, `JOIN`, `string_agg`), sin funciones exclusivas de Supabase, por lo que la reconstrucción puede probarse en cualquier PostgreSQL limpio:
 
@@ -121,7 +166,7 @@ El esquema y los datos del Sprint 0 se reconstruyen ejecutando **solo** los arch
 
 Se recomienda PostgreSQL 15 o superior y, si es posible, la misma versión mayor que el proyecto principal de Supabase. La versión se puede consultar con `SELECT version();`.
 
-### 5.1 Pasos comunes (Supabase, Neon o pgAdmin local)
+### 6.1 Pasos comunes (Supabase, Neon o pgAdmin local)
 
 1. Disponer de un PostgreSQL limpio (proyecto Supabase nuevo, proyecto Neon o base local recién creada) y esperar a que esté activo.
 2. Completar `.env` local con la cadena de conexión del proyecto correspondiente (solo si se va a conectar la app; para ejecutar el SQL desde un editor no es obligatorio). Para una prueba no es necesario cambiar el `.env` del proyecto principal.
@@ -136,9 +181,9 @@ Se recomienda PostgreSQL 15 o superior y, si es posible, la misma versión mayor
    | 5 | `app/esquema_db/005_seed_presentaciones.sql` | Seed (DML) | Carga presentaciones, premios y enlaces de YouTube. |
 
 4. Antes de pasar al archivo siguiente, comprobar que la ejecución terminó **sin errores**.
-5. Al terminar, ejecutar las consultas de verificación de la sección 5.4.
+5. Al terminar, ejecutar las consultas de verificación de la sección 6.4.
 
-### 5.2 Alternativa local (PostgreSQL instalado)
+### 6.2 Alternativa local (PostgreSQL instalado)
 
 #### Con pgAdmin 4
 
@@ -191,7 +236,7 @@ psql -U postgres -c "CREATE DATABASE humor_chile_prueba WITH ENCODING 'UTF8' TEM
 
 La contraseña se pide interactivamente: no guardarla en archivos del repositorio.
 
-### 5.3 Reglas importantes
+### 6.3 Reglas importantes
 
 - Los archivos numerados se ejecutan en orden ascendente; los cambios futuros al esquema se crean como archivos nuevos (`006_...` en adelante). Los archivos ya aplicados no se editan.
 - Los seeds `003`–`005` **no son idempotentes**: están pensados para ejecutarse una sola vez sobre una base limpia. No volver a ejecutarlos sobre una base ya cargada.
@@ -199,7 +244,7 @@ La contraseña se pide interactivamente: no guardarla en archivos del repositori
 - `documentacion/previos/` es referencia histórica y **no** se ejecuta.
 - `app/esquema_db/consultas_verificacion.sql` no es una migración: solo contiene consultas de lectura.
 
-### 5.4 Verificación después de reconstruir
+### 6.4 Verificación después de reconstruir
 
 Abrir `app/esquema_db/consultas_verificacion.sql` y ejecutar en el editor SQL **cada consulta por separado** (`Q1`, `Q2`, `Q3` y `Q4`; en pgAdmin 4, seleccionar cada una y pulsar F5). Resultados esperados:
 
@@ -220,7 +265,7 @@ Abrir `app/esquema_db/consultas_verificacion.sql` y ejecutar en el editor SQL **
 
 El resultado detallado de la verificación sobre la base principal está en `documentacion/03_verificacion_sprint0.md`. El registro de la prueba de reconstrucción desde cero se lleva en `documentacion/06_prueba_reconstruccion.md`.
 
-## 6. Datos y documentación
+## 7. Datos y documentación
 
 - **Fuente editable de datos:** `documentacion/datos/datos_fuente_humor_chile.xlsx`.
 - **Datos pendientes de confirmar:** `documentacion/datos/datos_por_confirmar.xlsx`.
@@ -230,7 +275,6 @@ El resultado detallado de la verificación sobre la base principal está en `doc
 - **Backlog y decisiones del Sprint 0:** `documentacion/01_bl_sprint0.md`.
 - **Decisiones de diseño del proyecto:** `BRIEF.md` (sección 8).
 
-## 7. Próximos pasos
+## 8. Próximos pasos
 
-- Cerrar el Sprint 0 (prueba de reconstrucción y revisión final).
-- Hito 1: catálogo web de solo lectura con FastAPI + Jinja2 + HTML/CSS.
+- Continuar el Sprint 1 según `documentacion/07_bl_sprint1.md`: capa de consulta de solo lectura, portada, listado por edición, detalle de presentación, estilos, manejo de errores, pruebas, despliegue en Render Free y prueba de humo en Linux Mint.
